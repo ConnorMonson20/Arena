@@ -1,0 +1,20 @@
+  const rows = capped.map((m, idx)=>`
+    <tr data-row-idx="${idx}">
+      <td>${m.matchId}</td>
+      <td class="right">${m.placement}</td>
+      <td class="right items-cell">${formatItems(m.items)}</td>
+    </tr>
+  `).join("");
+
+  matchesPanel.innerHTML = `
+    <div class="panel match-panel" style="margin-top:8px">
+      <h3 style="margin:0 0 6px">Matches for ${champ} · ${A.name}</h3>
+      <div class="sub" style="margin-bottom:6px">Showing ${capped.length} of ${total} matches (max 3 per placement, up to 24 total).</div>
+      <div class="matchGrid">
+        <div class="matchLeft">
+          <div id="augmentSummary"></div>
+        </div>
+        <div class="matchRight">
+          <table class="sticky">
+            <thead><tr><th>Match ID</th><th class="right">Placement</th><th class="right">Items</th></tr></thead>
+            <tbody>${rows}</tbody>

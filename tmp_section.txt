@@ -1,0 +1,100 @@
+      color:#020617;
+      font-weight:700;
+    }
+    .segbtn:hover:not(.seg-active){background:rgba(255,255,255,0.05);}
+    .tabbar{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      margin-bottom:10px;
+      flex-wrap:wrap;
+    }
+    .tab-btn{
+      border:1px solid var(--line);
+      background:linear-gradient(135deg,rgba(79,209,197,.12),rgba(255,107,107,.12));
+      color:var(--text);
+      padding:7px 12px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+      font-size:13px;
+    }
+    .tab-btn.active{
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      color:#020617;
+      box-shadow:0 6px 18px rgba(0,0,0,0.35);
+    }
+    .tab-btn:hover:not(.active){
+      border-color:rgba(125,211,252,.7);
+    }
+    .panel-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .duo-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:10px;
+    }
+    .pill-switch{
+      display:inline-flex;
+      gap:6px;
+      padding:4px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background:#0b1224;
+      margin:8px 0;
+    }
+    .pill-btn{
+      border:none;
+      background:transparent;
+      color:var(--text);
+      padding:6px 12px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:600;
+      font-size:12px;
+    }
+    .pill-btn.active{
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      color:#020617;
+      box-shadow:0 4px 12px rgba(0,0,0,0.35);
+    }
+
+    input[type="text"],input[type="number"]{
+      width:100%;
+      padding:6px 24px 6px 8px;
+      border-radius:8px;
+      border:1px solid var(--line);
+      background:#0b1224;
+      color:var(--text);
+      outline:none;
+      font-size:13px;
+    }
+    .clear-btn{
+      position:absolute;
+      right:6px;
+      top:50%;
+      transform:translateY(-50%);
+      border:none;
+      background:transparent;
+      color:var(--muted);
+      cursor:pointer;
+      font-size:14px;
+      padding:0;
+      line-height:1;
+    }
+    .clear-btn:hover{color:var(--text);}
+    input[type="text"]:focus,
+    input[type="number"]:focus{
+      border-color:#38bdf8;
+      box-shadow:0 0 0 1px rgba(56,189,248,.6);
+    }
+    /* Loader overlay */
+    #loaderOverlay{
+      position:fixed;
+      inset:0;
+      background:linear-gradient(135deg, #0c0f1a 0%, #101727 60%, #1b0f1d 100%);

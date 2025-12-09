@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Arena Tier List</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --bg:#0c0f1a;
+      --panel:#0f1628;
+      --muted:#9fb3c8;
+      --text:#eef2f7;
+      --line:#1e2a3d;
+      --accent:#ff6b6b;
+      --accent2:#4fd1c5;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:linear-gradient(135deg,#0c0f1a,#101727);
+      color:var(--text);
+      font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto;
+    }
+    .wrap{max-width:1200px;margin:auto;padding:16px;display:grid;gap:12px;}
+    .panel{
+      background:linear-gradient(145deg,rgba(16,22,36,.95),rgba(20,29,49,.9));
+      border:1px solid rgba(148,163,184,.35);
+      border-radius:12px;
+      padding:12px;
+      box-shadow:0 12px 28px rgba(0,0,0,0.35);
+    }
+    a{color:var(--text);text-decoration:none;font-weight:600;}
+    .caps{letter-spacing:.06em;text-transform:uppercase;font-size:11px;color:var(--muted);}
+    table{width:100%;border-collapse:collapse;font-size:13px;}
+    th,td{padding:8px 10px;border-bottom:1px solid var(--line);}
+    thead th{background:rgba(59,130,246,.12);}
+    tbody tr:nth-child(odd){background:rgba(26,39,64,.9);}
+    tbody tr:nth-child(even){background:rgba(18,27,45,.9);}
+    tbody tr:hover{background:rgba(79,209,197,.1);}
+    .right{text-align:right}
+    input{
+      width:100%;
+      padding:8px 10px;
+      border-radius:8px;
+      border:1px solid var(--line);
+      background:#0b1224;
+      color:var(--text);
+      outline:none;
+      font-size:13px;
+    }
+    .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;}
+    .pill{display:inline-flex;gap:6px;background:#0b1224;border:1px solid var(--line);border-radius:999px;padding:4px;}
+    .pill button{
+      border:none;
+      background:transparent;
+      color:var(--text);
+      padding:6px 12px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:600;
+      font-size:12px;
+    }
+    .pill button.active{
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      color:#020617;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+      <div>
+        <div class="caps">Arena Explorer</div>
+        <h1 style="margin:0 0 4px">Champion Tier List</h1>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:13px;">
+          <a href="index.html">Overview</a>
+          <span style="color:var(--muted)">Tier List</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="panel">
+      <div class="controls">
+        <div>
+          <label class="caps">Min games</label>
+          <input id="minGamesTL" type="number" value="25" min="0" />
+        </div>
+        <div>
+          <label class="caps">Sort by</label>
+          <div class="pill">
+            <button id="sortAvg" class="active" data-sort="avg">Avg Placement</button>
+            <button id="sortWin" data-sort="win">Win Rate</button>
+            <button id="sortGames" data-sort="games">Games</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tablePanel" class="panel">
+      <div class="caps" style="margin-bottom:6px;">Tier list (lower avg placement is better)</div>
+      <div class="sub" id="status" style="color:var(--muted);margin-bottom:8px;">Loading…</div>
+      <div class="tableWrap" style="overflow:auto;max-height:70vh;">
+        <table>
+          <thead>
+            <tr>
+              <th>Champion</th>
+              <th class="right">Avg Place</th>
+              <th class="right">Win%</th>
+              <th class="right">Games</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const precomputedUrl = "data/precomputed_stats.json";
+    const tbody = document.querySelector("#tbody");
+    const status = document.querySelector("#status");
+    const minGamesEl = document.querySelector("#minGamesTL");
+    let sortKey = "avg"; // avg | win | games
+    let champStats = [];
+
+    function render(){
+      const mg = Math.max(0, parseInt(minGamesEl.value || "0", 10));
+      const data = champStats.filter(c=>c.games >= mg);
+      data.sort((a,b)=>{
+        if(sortKey==="avg"){
+          if(Math.abs(a.avg - b.avg) > 1e-9) return a.avg - b.avg;
+          return b.games - a.games;
+        }
+        if(sortKey==="win"){
+          if(Math.abs(b.win - a.win) > 1e-9) return b.win - a.win;
+          return b.games - a.games;
+        }
+        if(b.games !== a.games) return b.games - a.games;
+        return a.avg - b.avg;
+      });
+      const rows = data.map(c=>`
+        <tr>
+          <td>${c.champ}</td>
+          <td class="right">${c.avg.toFixed(3)}</td>
+          <td class="right">${(c.win*100).toFixed(1)}%</td>
+          <td class="right">${c.games.toLocaleString()}</td>
+        </tr>
+      `).join("");
+      tbody.innerHTML = rows || `<tr><td colspan="4" class="muted">No champions meet the filter.</td></tr>`;
+      status.textContent = `${data.length} champions shown (min games ${mg})`;
+    }
+
+    async function init(){
+      try{
+        const res = await fetch(precomputedUrl, {cache:"no-cache"});
+        if(!res.ok) throw new Error("precomputed_stats.json not found");
+        const pre = await res.json();
+        if(!pre || !pre.statsByChamp) throw new Error("precomputed stats missing");
+        const list = [];
+        for(const [champ,obj] of Object.entries(pre.statsByChamp)){
+          const games = obj.totalGames || 0;
+          if(!games) continue;
+          const avg = obj.sumPlacements / Math.max(1, games);
+          const win = obj.wins / Math.max(1, games);
+          list.push({champ, games, avg, win});
+        }
+        champStats = list;
+        status.textContent = "Loaded champions (precomputed): " + champStats.length;
+        render();
+      }catch(err){
+        console.error(err);
+        status.textContent = "Failed to load precomputed stats: " + err;
+      }
+    }
+
+    document.querySelectorAll("[data-sort]").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        const key = btn.getAttribute("data-sort");
+        if(key && key !== sortKey){
+          document.querySelectorAll("[data-sort]").forEach(b=>b.classList.remove("active"));
+          btn.classList.add("active");
+          sortKey = key;
+          render();
+        }
+      });
+    });
+    document.querySelector("#sortAvg").classList.add("active");
+    minGamesEl.addEventListener("change", render);
+
+    init();
+  </script>
+</body>
+</html>

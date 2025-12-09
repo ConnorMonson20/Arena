@@ -1,0 +1,2502 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Arena Advanced Explorer</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --bg:#0c0f1a;
+      --panel:#0f1628;
+      --muted:#9fb3c8;
+      --text:#eef2f7;
+      --line:#1e2a3d;
+      --accent:#ff6b6b;
+      --accent2:#4fd1c5;
+      --green:#4ade80;
+      --gold:#f5c148;
+      --violet:#c084fc;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      background:
+        radial-gradient(circle at 0 0, rgba(79,209,197,.22) 0, transparent 42%),
+        radial-gradient(circle at 100% 20%, rgba(255,107,107,.25) 0, transparent 45%),
+        linear-gradient(135deg,#0c0f1a,#0c0f1a 40%,#101727);
+      color:var(--text);
+      font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto;
+    }
+
+    .wrap{
+      max-width:2200px;
+      margin:auto;
+      padding:12px 16px 20px;
+      display:grid;
+      gap:10px;
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-end;
+    }
+    h1{
+      font-size:18px;
+      margin:0;
+      font-weight:600;
+    }
+    .caps{
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      font-size:10px;
+      color:var(--muted);
+    }
+
+    .topbar{
+      display:grid;
+      gap:6px;
+      background:linear-gradient(135deg,rgba(59,130,246,.18),rgba(236,72,153,.12));
+      border:1px solid rgba(148,163,184,.35);
+      border-radius:12px;
+      padding:6px 10px 8px;
+      position:sticky;
+      top:0;
+      z-index:30;
+      backdrop-filter:blur(12px);
+      box-shadow:0 14px 28px rgba(0,0,0,0.35);
+    }
+
+    .grid{display:grid;gap:10px}
+    .cols{grid-template-columns:1fr;gap:16px}
+    @media(min-width:1100px){
+      .cols{grid-template-columns:360px minmax(0,1fr)}
+    }
+    .row2{
+      display:grid;
+      gap:6px;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+    .row3{display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr));}
+
+    .sidebar{
+      background:linear-gradient(145deg,rgba(15,23,42,.96),rgba(15,23,42,.92));
+      border:1px solid rgba(148,163,184,.35);
+      border-radius:10px;
+      padding:12px 12px;
+      display:grid;
+      gap:8px;
+      align-content:flex-start;
+    }
+
+    .panel{
+      background:linear-gradient(145deg,rgba(16,22,36,.95),rgba(20,29,49,.9));
+      border:1px solid rgba(148,163,184,.35);
+      border-radius:12px;
+      padding:10px 12px;
+      box-shadow:0 12px 28px rgba(0,0,0,0.35);
+    }
+
+    .statbar{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .chip{
+      background:linear-gradient(135deg,#0ea5e9,#22c55e);
+      border:none;
+      padding:4px 9px;
+      border-radius:999px;
+      color:#020617;
+      font-weight:600;
+    }
+
+    .muted{color:var(--muted)}
+    .sub{font-size:11px;color:var(--muted)}
+    label.small{
+      font-size:11px;
+      color:var(--muted);
+      display:block;
+      margin-bottom:2px;
+    }
+    .typeDropdown{
+      position:absolute;
+      left:0;
+      right:0;
+      top:calc(100% + 4px);
+      background:#020617;
+      border:1px solid var(--line);
+      border-radius:8px;
+      max-height:200px;
+      overflow-y:auto;
+      z-index:20;
+      box-shadow:0 8px 18px rgba(0,0,0,0.35);
+    }
+    .typeOpt{
+      padding:8px 12px;
+      cursor:pointer;
+      font-size:13px;
+    }
+    .typeOpt:hover{background:#0f172a;}
+    .seg{
+      display:inline-flex;
+      background:#0b1224;
+      border:1px solid var(--line);
+      border-radius:999px;
+      overflow:hidden;
+    }
+    .segbtn{
+      border:none;
+      background:transparent;
+      color:var(--text);
+      padding:6px 14px;
+      font-size:12px;
+      cursor:pointer;
+      pointer-events:auto;
+    }
+    .segbtn.seg-active{
+      background:var(--accent);
+      color:#020617;
+      font-weight:700;
+    }
+    .segbtn:hover:not(.seg-active){background:rgba(255,255,255,0.05);}
+    .tabbar{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      margin-bottom:10px;
+      flex-wrap:wrap;
+    }
+    .tab-btn{
+      border:1px solid var(--line);
+      background:linear-gradient(135deg,rgba(79,209,197,.12),rgba(255,107,107,.12));
+      color:var(--text);
+      padding:7px 12px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+      font-size:13px;
+    }
+    .tab-btn.active{
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      color:#020617;
+      box-shadow:0 6px 18px rgba(0,0,0,0.35);
+    }
+    .tab-btn:hover:not(.active){
+      border-color:rgba(125,211,252,.7);
+    }
+    .panel-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .duo-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:10px;
+    }
+    .pill-switch{
+      display:inline-flex;
+      gap:6px;
+      padding:4px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background:#0b1224;
+      margin:8px 0;
+    }
+    .pill-btn{
+      border:none;
+      background:transparent;
+      color:var(--text);
+      padding:6px 12px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:600;
+      font-size:12px;
+    }
+    .pill-btn.active{
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      color:#020617;
+      box-shadow:0 4px 12px rgba(0,0,0,0.35);
+    }
+
+    input[type="text"],input[type="number"]{
+      width:100%;
+      padding:6px 24px 6px 8px;
+      border-radius:8px;
+      border:1px solid var(--line);
+      background:#0b1224;
+      color:var(--text);
+      outline:none;
+      font-size:13px;
+    }
+    .clear-btn{
+      position:absolute;
+      right:6px;
+      top:50%;
+      transform:translateY(-50%);
+      border:none;
+      background:transparent;
+      color:var(--muted);
+      cursor:pointer;
+      font-size:14px;
+      padding:0;
+      line-height:1;
+    }
+    .clear-btn:hover{color:var(--text);}
+    input[type="text"]:focus,
+    input[type="number"]:focus{
+      border-color:#38bdf8;
+      box-shadow:0 0 0 1px rgba(56,189,248,.6);
+    }
+    /* Loader overlay */
+    #loaderOverlay{
+      position:fixed;
+      inset:0;
+      background:linear-gradient(135deg, #0c0f1a 0%, #101727 60%, #1b0f1d 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      gap:10px;
+      z-index:999;
+      color:var(--text);
+      font-size:16px;
+    }
+    .loader-dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:var(--accent);
+      animation:bounce 0.8s infinite alternate;
+    }
+    .loader-dots{
+      display:flex;
+      gap:6px;
+    }
+    .loader-dot:nth-child(2){animation-delay:0.2s}
+    .loader-dot:nth-child(3){animation-delay:0.4s}
+    @keyframes bounce{
+      from{transform:translateY(0);opacity:0.6;}
+      to{transform:translateY(-8px);opacity:1;}
+    }
+
+    .btn{
+      cursor:pointer;
+      background:linear-gradient(135deg,#22c55e,#0ea5e9);
+      border:none;
+      color:#020617;
+      padding:5px 10px;
+      border-radius:999px;
+      font-size:11px;
+      font-weight:600;
+      width:auto;
+      align-self:flex-start;
+    }
+    .btn:hover{filter:brightness(1.1);}
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:13px;
+    }
+    #duoCounterPanel table{
+      width:100%;
+      table-layout:fixed;
+    }
+    #duoCounterPanel th,
+    #duoCounterPanel td{
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+    th,td{
+      padding:8px 10px;
+      border-bottom:1px solid #1e2a3d;
+    }
+    tbody tr:nth-child(odd){background:rgba(26,39,64,.9);}
+    tbody tr:nth-child(even){background:rgba(18,27,45,.9);}
+    tbody tr:hover{background:rgba(255,107,107,.08);}
+    th.sortable{cursor:pointer;user-select:none;}
+    th.sortable:hover{color:#7dd3fc;}
+    th.sort-active{color:var(--accent);}
+
+    .matchRight{
+      max-height:600px;
+      overflow:auto;
+    }
+    .matchTableWrap{
+      max-height:680px;
+      overflow:auto;
+      border:1px solid rgba(148,163,184,.2);
+      border-radius:10px;
+      background:rgba(12,18,32,.7);
+    }
+    .match-panel{
+      width:100%;
+      background:radial-gradient(circle at 20% 20%, rgba(79,209,197,.12), rgba(255,107,107,.08) 60%, rgba(16,22,36,.92) 85%);
+      border:1px solid rgba(148,163,184,.35);
+      box-shadow:0 18px 32px rgba(0,0,0,0.45);
+      padding:14px 16px 16px;
+    }
+    .match-panel h3{font-size:18px;margin:0 0 8px;}
+    .match-meta{color:var(--muted);font-size:12px;margin-bottom:12px;}
+    .matchRight table{min-width:100%;}
+    .matchRight thead th{background:rgba(12,15,26,.9);}
+    .matchRight tbody tr td{border-bottom:1px solid rgba(148,163,184,.15);}
+    .matchRight tbody tr:nth-child(odd){background:rgba(20,27,43,.9);}
+    .matchRight tbody tr:nth-child(even){background:rgba(12,18,32,.9);}
+
+    /* Item tables: add breathing room between rows */
+    table.item-table{
+      border-collapse:separate;
+      border-spacing:0 8px;
+    }
+    table.item-table tbody tr{
+      background:linear-gradient(135deg, rgba(79,209,197,.16), rgba(255,107,107,.14));
+      border-radius:10px;
+      box-shadow:0 2px 10px rgba(0,0,0,0.3);
+    }
+    table.item-table tbody tr td{
+      border-bottom:none;
+    }
+    table.item-table tbody tr:hover{
+      background:linear-gradient(135deg, rgba(79,209,197,.24), rgba(255,107,107,.22));
+    }
+    thead{
+      background:linear-gradient(90deg,rgba(59,130,246,.35),rgba(236,72,153,.25));
+    }
+    .sticky thead{
+      position:sticky;
+      top:0;
+      z-index:1;
+    }
+    tbody tr:nth-child(odd){background:rgba(26,39,64,.9);}
+    tbody tr:nth-child(even){background:rgba(18,27,45,.9);}
+
+    .rarGrid{
+      display:grid;
+      gap:8px;
+      grid-template-columns:1fr;
+      padding-left:8px;
+    }
+    @media(min-width:1000px){
+      .rarGrid{
+        grid-template-columns:repeat(3,330px);
+        justify-content:flex-start;
+      }
+    }
+
+    .tag{
+      font-weight:600;
+      padding:1px 7px;
+      border-radius:999px;
+      color:#020617;
+      font-size:10px;
+      text-transform:capitalize;
+    }
+    .tag.silver{background:var(--green)}
+    .tag.gold{background:var(--gold)}
+    .tag.pris{background:var(--violet)}
+
+    .click{cursor:pointer}
+    .click:hover{background:rgba(59,130,246,.18)}
+    .right{text-align:right}
+    .divider{height:1px;background:var(--line);margin:6px 0}
+    .duo-pane{margin-top:6px;}
+    .duo-pane:not(.active){display:none;}
+
+    .dist-row{
+      display:flex;
+      align-items:center;
+      gap:4px;
+      font-size:10px;
+      margin:1px 0;
+    }
+    .dist-label{
+      width:12px;
+      text-align:right;
+      color:var(--muted);
+    }
+    .dist-bar{
+      flex:1;
+      height:5px;
+      border-radius:999px;
+      overflow:hidden;
+      background:#020617;
+    }
+    .dist-fill{
+      height:100%;
+      background:linear-gradient(90deg, var(--accent), var(--accent2));
+      box-shadow:0 0 0 1px rgba(255,255,255,0.04) inset;
+    }
+    .dist-pct{
+      width:30px;
+      text-align:right;
+      color:var(--muted);
+    }
+
+    #contentCols{
+      grid-template-columns:1fr;
+      align-items:start;
+      gap:12px;
+    }
+    #matchesDrawer{
+      margin-top:12px;
+      width:100%;
+      max-width:100%;
+      margin-left:auto;
+      margin-right:auto;
+      padding:0 16px 16px;
+    }
+  </style>
+</head>
+<body>
+<div id="loaderOverlay">
+  <div class="loader-dots">
+    <div class="loader-dot"></div>
+    <div class="loader-dot"></div>
+    <div class="loader-dot"></div>
+  </div>
+  <div>Loading data…</div>
+</div>
+<div class="wrap">
+  <header style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+    <div>
+      <div class="caps">Arena Explorer</div>
+      <h1 style="margin:0 0 4px">Arena Augment Insights</h1>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:13px;">
+        <a href="index.html" style="color:var(--text);text-decoration:none;font-weight:600;">Overview</a>
+        <a href="tierlist.html" style="color:var(--text);text-decoration:none;font-weight:600;">Tier List</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Top control strip (search-style filters) -->
+  <div class="topbar">
+    <div class="row3">
+      <div style="min-width:150px">
+        <label class="small">Filter #1 Champion (search)</label>
+        <div style="position:relative;">
+          <input id="champSearch" type="text" placeholder="e.g., Ahri, Sona, Twitch" autocomplete="off" spellcheck="false" />
+          <button class="clear-btn" type="button" data-clear="champSearch" aria-label="Clear champion search">x</button>
+          <div id="champDropdown" class="typeDropdown" style="display:none;"></div>
+        </div>
+      </div>
+      <div style="min-width:150px">
+        <label class="small">Filter #2 Augment or prismatic item</label>
+        <div style="position:relative;">
+          <input id="augSearch" type="text" placeholder="e.g., Bread And Jam, Hamstringer" autocomplete="off" />
+          <button class="clear-btn" type="button" data-clear="augSearch" aria-label="Clear augment search">x</button>
+          <div id="augDropdown" class="typeDropdown" style="display:none;"></div>
+        </div>
+      </div>
+      <div style="min-width:150px">
+        <label class="small">Filter #3 Extra augment/item condition</label>
+        <div style="position:relative;">
+          <input id="augSearch2" type="text" placeholder="optional second augment or item filter" autocomplete="off" />
+          <button class="clear-btn" type="button" data-clear="augSearch2" aria-label="Clear second augment search">x</button>
+          <div id="augDropdown2" class="typeDropdown" style="display:none;"></div>
+        </div>
+      </div>
+      <div style="min-width:150px">
+        <label class="small">Exclude terms (aug/item)</label>
+        <div style="position:relative;">
+          <input id="excludeSearch" type="text" placeholder="e.g., Galeforce, Hamstringer" autocomplete="off" spellcheck="false" />
+          <button class="clear-btn" type="button" data-clear="excludeSearch" aria-label="Clear exclude terms">x</button>
+          <div id="excludeDropdown" style="display:none; position:absolute; left:0; right:0; top:calc(100% + 4px); background:#020617; border:1px solid var(--line); border-radius:8px; max-height:180px; overflow-y:auto; z-index:10; box-shadow:0 8px 18px rgba(0,0,0,0.35);"></div>
+        </div>
+      </div>
+      <div style="min-width:150px">
+        <label class="small">Exclude terms #2 (aug/item)</label>
+        <div style="position:relative;">
+          <input id="excludeSearch2" type="text" placeholder="e.g., Hand Of Baron, Fist Of Frustration" autocomplete="off" spellcheck="false" />
+          <button class="clear-btn" type="button" data-clear="excludeSearch2" aria-label="Clear exclude terms 2">x</button>
+          <div id="excludeDropdown2" style="display:none; position:absolute; left:0; right:0; top:calc(100% + 4px); background:#020617; border:1px solid var(--line); border-radius:8px; max-height:180px; overflow-y:auto; z-index:10; box-shadow:0 8px 18px rgba(0,0,0,0.35);"></div>
+        </div>
+      </div>
+      <div style="min-width:150px">
+        <label class="small">Exclude terms #3 (aug/item)</label>
+        <div style="position:relative;">
+          <input id="excludeSearch3" type="text" placeholder="e.g., Overdrive, Second Wind" autocomplete="off" spellcheck="false" />
+          <button class="clear-btn" type="button" data-clear="excludeSearch3" aria-label="Clear exclude terms 3">x</button>
+          <div id="excludeDropdown3" style="display:none; position:absolute; left:0; right:0; top:calc(100% + 4px); background:#020617; border:1px solid var(--line); border-radius:8px; max-height:180px; overflow-y:auto; z-index:10; box-shadow:0 8px 18px rgba(0,0,0,0.35);"></div>
+        </div>
+      </div>
+    </div>
+
+      <div>
+        <label class="small">Minimum sample size (games)</label>
+        <input id="minGames" type="number" value="25" min="0" />
+      </div>
+      <div>
+        <label class="small">Trim bottom % by usage</label>
+        <input id="trimPct" type="number" value="25" min="0" max="90" />
+      </div>
+    </div>
+    <div class="statbar" style="justify-content:flex-start;">
+      <div class="chip">
+        <div class="sub">Games</div>
+        <div id="statGamesTop" style="font-weight:700">—</div>
+      </div>
+      <div class="chip">
+        <div class="sub">Avg.</div>
+        <div id="statAvgTop" style="font-weight:700">—</div>
+      </div>
+      <div class="chip">
+        <div class="sub">Win%</div>
+        <div id="statWinTop" style="font-weight:700">—</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid cols">
+    <aside class="sidebar">
+      <button id="clearFilters" class="btn">Clear Filters</button>
+      <div class="divider"></div>
+      <div id="duoCounterPanel" class="panel" style="padding:8px"></div>
+      <div class="panel" id="augUserPanel">
+        <label class="small">Best users of an augment</label>
+        <input id="augUserSearch" type="text" placeholder="e.g., Hamstringer" autocomplete="off" />
+        <div style="margin-top:6px; display:flex; gap:8px; align-items:center;">
+          <label class="small" style="margin:0;">Min games</label>
+          <input id="augUserMinGames" type="number" value="25" min="0" style="width:90px;" />
+        </div>
+        <div id="augUserResults" class="sub" style="margin-top:8px;">Type an augment name to see top champions using it.</div>
+      </div>
+    </aside>
+
+    <div class="grid" id="contentCols">
+      <main class="grid" id="main">
+        <div class="panel"><span class="muted">Loading data…</span></div>
+      </main>
+    </div>
+    <div id="matchesDrawer"></div>
+  </div>
+</div>
+
+<script>
+const $ = (s)=>document.querySelector(s);
+
+const champSearch = $("#champSearch");
+const augSearch   = $("#augSearch");
+const augSearch2  = $("#augSearch2");
+const champSelect = null;
+const augSelect   = null;
+const augSelect2  = null;
+const excludeSearch = $("#excludeSearch");
+const excludeDropdown = $("#excludeDropdown");
+const champDropdown = $("#champDropdown");
+const augDropdown = $("#augDropdown");
+const augDropdown2 = $("#augDropdown2");
+const augUserSearch = $("#augUserSearch");
+const augUserMinGames = $("#augUserMinGames");
+const augUserResults = $("#augUserResults");
+const minGamesEl  = $("#minGames");
+const trimPctEl   = $("#trimPct");
+const main        = $("#main");
+const matchesPanel= $("#matchesDrawer");
+const loader      = $("#loaderOverlay");
+const duoCounterPanel = $("#duoCounterPanel");
+const statGames   = $("#statGames");
+const statAvg     = $("#statAvg");
+const statWin     = $("#statWin");
+const statGamesTop = $("#statGamesTop");
+const statAvgTop   = $("#statAvgTop");
+const statWinTop   = $("#statWinTop");
+const clearBtn    = $("#clearFilters");
+
+// simple debounce helper
+function debounce(fn, delay=200){
+  let t;
+  return (...args)=>{
+    clearTimeout(t);
+    t = setTimeout(()=>fn(...args), delay);
+  };
+}
+
+function scrubDuoData(){
+  // remove self-links and empty maps for duos/counters
+  if(duoPartners){
+    for(const [champ, map] of [...duoPartners.entries()]){
+      for(const [partner, stats] of [...map.entries()]){
+        if(partner === champ || !stats || !stats.games){
+          map.delete(partner);
+        }
+      }
+      if(!map.size) duoPartners.delete(champ);
+    }
+  }
+  if(counters){
+    for(const [champ, map] of [...counters.entries()]){
+      for(const [opp, stats] of [...map.entries()]){
+        if(opp === champ || !stats || !stats.games){
+          map.delete(opp);
+        }
+      }
+      if(!map.size) counters.delete(champ);
+    }
+  }
+}
+
+let augMetaById = new Map(); // id -> {id, name, rarity}
+let statsByChamp = new Map(); // champ -> { totalGames, sumPlacements, wins, aug: Map(id -> {...}) }
+let allChamps = [];
+let currentChamp = null;
+let augSortKey = "avg";  // "avg" or "games"
+let augSortDir = "asc";  // "asc" or "desc" (default asc for avg, desc for games when switched)
+let itemsByKey = new Map(); // (matchId|puuid) -> [itemId,...]
+let itemNameById = new Map(); // itemId -> itemName (prismatic + any others available)
+let prismaticItemIds = new Set(); // itemIds that are prismatic
+let bootsItemIds = new Set(); // itemIds that are boots
+let excludedItemIds = new Set([
+  "3348",    // Arcane Sweeper
+  "3112",    // Guardian's Orb
+  "3177",    // Guardian's Blade
+  "3184",    // Guardian's Hammer
+  "223112",  // Guardian's Orb (Arena)
+  "223177",  // Guardian's Blade (Arena)
+  "223184"   // Guardian's Hammer (Arena)
+]);
+let itemStatsGlobal = new Map(); // itemId -> {id, games, wins, sumPlacements, champs: Map(champ -> {...})}
+let currentFilteredGames = [];
+let itemViewMode = "non"; // non | pris | boots
+let firstPrisOnly = false; // (deprecated toggle) always false now
+let itemFirstN = 0; // first-3 toggle removed; always use all items
+let itemSearchInput = null; // placeholder (item explorer removed)
+let gamesByChamp = new Map(); // champ -> [ { matchId, puuid, placement, augIds, augNames, items } ]
+let allGames = []; // all games across champs
+let overallStats = { totalGames:0, sumPlacements:0, wins:0, aug:new Map() };
+let duoPartners = new Map(); // champ -> Map(partner -> {games, sumPlacements, wins})
+let counters = new Map(); // champ -> Map(opponent -> {games, sumPlacements, wins})
+let duoReady = false;
+let duoTab = "duos"; // duos | counters
+let duoSubTab = "avg"; // for duos: avg | games
+let counterSubTab = "avg"; // for counters: avg | games
+let appliedExcludeTerms = []; // finalized exclude terms
+let currentTab = "overview"; // overview | matches
+let currentMatchPage = 0; // pagination index for matches tab
+// Precomputed bundle for faster load
+const precomputedUrl = "data/precomputed_stats.json";
+// Preferred participant data source: merged file with item names
+const participantSources = [
+  "data/arena_participants_all_with_names.csv"
+];
+
+// Basic CSV splitter that respects quoted commas and trims quotes
+function parseCSVLine(line){
+  const parts = line.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/);
+  return parts.map(s => s.replace(/^"|"$/g, "").trim());
+}
+
+/* ============ Load item name mapping ============ */
+async function loadItemNames(){
+  // First try to load the full item list from Data Dragon so we can map all IDs.
+  try{
+    const verRes = await fetch("https://ddragon.leagueoflegends.com/api/versions.json");
+    if(verRes.ok){
+      const versions = await verRes.json();
+      const latest = versions[0];
+      const itemsRes = await fetch(`https://ddragon.leagueoflegends.com/cdn/${latest}/data/en_US/item.json`);
+      if(itemsRes.ok){
+        const data = await itemsRes.json();
+        const items = (data && data.data) ? data.data : {};
+        for(const [id, meta] of Object.entries(items)){
+          const name = meta && (meta.name || meta.displayName);
+          const idStr = String(id);
+          if(name){
+            itemNameById.set(idStr, String(name));
+          }
+          const tags = (meta && meta.tags) || [];
+          if(Array.isArray(tags) && tags.includes("Boots")){
+            bootsItemIds.add(idStr);
+          }
+        }
+      }else{
+        console.warn("Failed to fetch item.json from Data Dragon");
+      }
+    }else{
+      console.warn("Failed to fetch versions from Data Dragon");
+    }
+  }catch(err){
+    console.warn("Failed to load Data Dragon items:", err);
+  }
+
+  // Then overlay any local Arena-specific mappings (e.g., prismatic items).
+  try{
+    const res = await fetch("arena_prismatic_item_ids.json");
+    if(res.ok){
+      const obj = await res.json();
+      for(const [id, name] of Object.entries(obj)){
+        const key = String(id);
+        itemNameById.set(key, String(name));
+        prismaticItemIds.add(key);
+      }
+    }
+  }catch(err){
+    console.warn("Failed to load arena_prismatic_item_ids.json:", err);
+  }
+
+  populateExcludeOptions(excludeSearch.value || "");
+}
+
+function currentExcludeTerms(){
+  return appliedExcludeTerms.slice();
+}
+
+function addExcludeTerm(val){
+  if(!val) return;
+  if(!appliedExcludeTerms.includes(val)){
+    appliedExcludeTerms.push(val);
+  }
+  excludeSearch.value = appliedExcludeTerms.join(", ");
+  renderMain();
+  if(excludeDropdown) excludeDropdown.style.display = "none";
+}
+
+function renderAugUserPanel(){
+  if(!augUserResults) return;
+  const q = (augUserSearch ? augUserSearch.value || "" : "").trim().toLowerCase();
+  const minGames = parseInt(augUserMinGames && augUserMinGames.value ? augUserMinGames.value : "0", 10) || 0;
+  if(!q){
+    augUserResults.innerHTML = `<span class="muted">Type an augment name to see top champions using it.</span>`;
+    return;
+  }
+  const rows = [];
+  for(const [champ, data] of statsByChamp.entries()){
+    const augMap = data.aug || new Map();
+    for(const [aid, a] of augMap.entries()){
+      const nm = (a.name || "").toLowerCase();
+      if(!nm.includes(q)) continue;
+      const games = a.games || 0;
+      if(games < minGames) continue;
+      const avg = games ? (a.sumPlacements || 0) / games : 0;
+      const winPct = games ? ((a.wins || 0) / games) * 100 : 0;
+      rows.push({champ, games, avg, winPct, augName: a.name || aid});
+    }
+  }
+  rows.sort((a,b)=>{
+    if(a.avg !== b.avg) return a.avg - b.avg;
+    return b.games - a.games;
+  });
+  const top = rows.slice(0, 15);
+  if(!top.length){
+    augUserResults.innerHTML = `<span class="muted">No champions found for that augment with the current min games.</span>`;
+    return;
+  }
+  const html = [
+    `<div class="sub" style="margin-bottom:6px;">Top champions for "${q}"</div>`,
+    `<table class="item-table"><thead><tr><th>Champion</th><th>Augment</th><th class="right">Avg</th><th class="right">Win%</th><th class="right">Games</th></tr></thead><tbody>`,
+    ...top.map(r=>`<tr><td>${r.champ}</td><td>${r.augName}</td><td class="right">${r.avg.toFixed(2)}</td><td class="right">${r.winPct.toFixed(1)}%</td><td class="right">${r.games}</td></tr>`),
+    `</tbody></table>`
+  ].join("");
+  augUserResults.innerHTML = html;
+}
+
+function renderExcludeDropdown(filterText = ""){
+  const box = excludeDropdown;
+  if(!box) return;
+  const raw = (filterText || "").trim();
+  if(!raw){
+    box.style.display = "none";
+    box.innerHTML = "";
+    return;
+  }
+  const needle = (filterText || "").trim().toLowerCase();
+  const selected = new Set(currentExcludeTerms().map(t=>t.toLowerCase()));
+  const seen = new Set();
+
+  let suggestions = [];
+
+  // Augments
+  const augNames = [...augMetaById.values()]
+    .map(meta => {
+      if(!meta) return "";
+      const nm = (meta.name || meta.nameTRA || "").trim();
+      return nm;
+    })
+    .filter(Boolean);
+  suggestions.push(...augNames.map(nm=>({type:"aug", name:nm})));
+
+  // Items with usage in current data
+  const itemNames = [];
+  for(const [id, stats] of itemStatsGlobal.entries()){
+    if(!stats || !stats.games) continue;
+    const nm = (itemNameById.get(String(id)) || "").trim();
+    if(nm) itemNames.push(nm);
+  }
+  suggestions.push(...itemNames.map(nm=>({type:"item", name:nm})));
+
+  // Dedup and filter
+  const uniq = [];
+  for(const s of suggestions){
+    const key = s.name.toLowerCase();
+    if(seen.has(key) || selected.has(key)) continue;
+    seen.add(key);
+    if(needle && !key.includes(needle)) continue;
+    uniq.push(s);
+  }
+
+  uniq.sort((a,b)=>a.name.localeCompare(b.name));
+  const top = uniq.slice(0, 10);
+
+  if(!top.length){
+    box.style.display = "none";
+    box.innerHTML = "";
+    return;
+  }
+
+  box.innerHTML = top.map(s=>`<div class="ex-opt" data-name="${s.name}">${s.name}</div>`).join("");
+  box.style.display = "block";
+  box.querySelectorAll(".ex-opt").forEach(el=>{
+    el.addEventListener("mousedown", (e)=>{
+      e.preventDefault();
+      const val = el.getAttribute("data-name") || "";
+      addExcludeTerm(val);
+    });
+  });
+}
+
+// backward compatibility for existing calls
+function populateExcludeOptions(filterText = ""){
+  renderExcludeDropdown(filterText);
+}
+
+
+/* ============ Load augments.json ============ */
+async function loadAugments(){
+  const res = await fetch("augments.json");
+  if(!res.ok) throw new Error("Failed to load augments.json");
+  const arr = await res.json();
+  augMetaById = new Map();
+  for(const a of arr){
+    const id  = String(a.id);
+    const nm  = a.name || a.nameTRA || id;
+    let rar = (a.rarity || "").toLowerCase();
+    if(rar.includes("silver")) rar = "silver";
+    else if(rar.includes("gold")) rar = "gold";
+    else if(rar.includes("pris")) rar = "prismatic";
+    else rar = "unknown";
+    augMetaById.set(id, {id, name:nm, rarity:rar});
+  }
+  populateExcludeOptions(excludeSearch.value || "");
+}
+
+/* ============ Load items CSV (per-match builds) ============ */
+async function loadItems(){
+  itemsByKey = new Map();
+  let res;
+  try{
+    res = await fetch("arena_items.csv");
+  }catch(err){
+    console.warn("Failed to fetch arena_items.csv:", err);
+    return;
+  }
+  if(!res.ok){
+    console.warn("Failed to load arena_items.csv");
+    return;
+  }
+  const text = await res.text();
+  const lines = text.trim().split(/\r?\n/);
+  if(lines.length < 2) return;
+
+  const header = parseCSVLine(lines[0]);
+  const idx = Object.fromEntries(header.map((h,i)=>[h, i]));
+
+  for(let i=1;i<lines.length;i++){
+    const raw = lines[i];
+    if(!raw.trim()) continue;
+    const cols = parseCSVLine(raw);
+    const matchId = (cols[idx.matchId] || "").trim();
+    const puuid   = (cols[idx.puuid] || "").trim();
+    const itemsS  = (cols[idx.itemIds] || "").trim();
+    if(!matchId || !puuid || !itemsS) continue;
+    const items = itemsS
+      .split("|")
+      .map(s=>s.trim())
+      .filter(x=>x && x !== "0");
+    itemsByKey.set(`${matchId}|${puuid}`, items);
+  }
+}
+
+/* ============ Load participants CSV & aggregate ============ */
+function ensureChamp(champ){
+  if(!statsByChamp.has(champ)){
+    statsByChamp.set(champ, {
+      totalGames:0,
+      sumPlacements:0,
+      wins:0,
+      aug:new Map()
+    });
+  }
+  return statsByChamp.get(champ);
+}
+
+function addGlobalItemStats(champ, placement, items){
+  if(!items || !items.length) return;
+  const seen = new Set();
+  for(const rawId of items){
+    const id = String(rawId);
+    if(!id || id === "0" || excludedItemIds.has(id)) continue;
+    if(seen.has(id)) continue;
+    seen.add(id);
+    if(!itemStatsGlobal.has(id)){
+      itemStatsGlobal.set(id, {
+        id,
+        games:0,
+        wins:0,
+        sumPlacements:0,
+        champs:new Map()
+      });
+    }
+    const entry = itemStatsGlobal.get(id);
+    entry.games += 1;
+    entry.sumPlacements += placement;
+    if(placement === 1) entry.wins += 1;
+
+    if(!entry.champs.has(champ)){
+      entry.champs.set(champ, {champ, games:0, wins:0, sumPlacements:0});
+    }
+    const ch = entry.champs.get(champ);
+    ch.games += 1;
+    ch.sumPlacements += placement;
+    if(placement === 1) ch.wins += 1;
+  }
+}
+
+async function loadParticipants(){
+  statsByChamp = new Map();
+  gamesByChamp = new Map();
+  allChamps = [];
+  allGames = [];
+  overallStats = { totalGames:0, sumPlacements:0, wins:0, aug:new Map() };
+  duoPartners = new Map();
+  counters = new Map();
+  duoReady = false;
+
+  const matchesById = new Map(); // matchId -> [ {championName, placement} ]
+  const matchesByChamp = new Map(); // champ -> [ {opponent, placementOpp} ]
+
+  // Try precomputed JSON first
+  try{
+    const pre = await fetch(precomputedUrl, {cache:"no-cache"});
+    if(pre.ok){
+      const obj = await pre.json();
+      // hydrate maps
+      const sbc = new Map();
+      for(const [k,v] of Object.entries(obj.statsByChamp || {})){
+        const augMap = new Map();
+        for(const [aid,av] of Object.entries(v.aug || {})){
+          augMap.set(aid, av);
+        }
+        sbc.set(k, {...v, aug: augMap});
+      }
+      statsByChamp = sbc;
+      overallStats = obj.overallStats || overallStats;
+      if(overallStats && overallStats.aug && !(overallStats.aug instanceof Map)){
+        overallStats = {
+          ...overallStats,
+          aug: new Map(Object.entries(overallStats.aug || {}))
+        };
+      }else if(!overallStats.aug){
+        overallStats.aug = new Map();
+      }
+      itemStatsGlobal = new Map(Object.entries(obj.itemStatsGlobal || {}));
+      itemsByKey = new Map(Object.entries(obj.itemsByKey || {}));
+      gamesByChamp = new Map();
+      if(obj.gamesByChamp){
+        for(const [k,arr] of Object.entries(obj.gamesByChamp)){
+          gamesByChamp.set(k, arr);
+          allGames.push(...arr);
+        }
+      }
+      duoPartners = new Map();
+      if(obj.duoPartners){
+        for(const [k,v] of Object.entries(obj.duoPartners)){
+          duoPartners.set(k, new Map(Object.entries(v)));
+        }
+      }
+      counters = new Map();
+      if(obj.counters){
+        for(const [k,v] of Object.entries(obj.counters)){
+          counters.set(k, new Map(Object.entries(v)));
+        }
+      }
+      scrubDuoData();
+      allChamps = obj.allChamps || [];
+      duoReady = true;
+      const dl = document.querySelector("#champList");
+      if(dl){
+        dl.innerHTML = allChamps.map(c=>`<option value="${c}"></option>`).join("");
+      }
+      return;
+    }
+  }catch(err){
+    console.warn("Failed to load precomputed stats, falling back to CSV", err);
+  }
+
+  const text = await (async ()=>{
+    for(const url of participantSources){
+      try{
+        const res = await fetch(url, {cache:"no-cache"});
+        if(res.ok){
+          const t = await res.text();
+          if(t && t.trim()){
+            console.log("Loaded participants from", url);
+            return t;
+          }
+        }
+      }catch(err){
+        console.warn("Failed to fetch", url, err);
+      }
+    }
+    return "";
+  })();
+  if(!text.trim()){
+    main.innerHTML = `<div class="panel"><span class="muted">No data loaded.</span></div>`;
+    if(loader) loader.style.display = "none";
+    return;
+  }
+  const lines = text.trim().split(/\r?\n/);
+  if(lines.length < 2) return;
+
+  const header = parseCSVLine(lines[0]);
+  const idx = Object.fromEntries(header.map((h,i)=>[h, i]));
+
+  const seenParticipants = new Set(); // dedupe by matchId+puuid
+
+  for(let i=1;i<lines.length;i++){
+    const raw = lines[i];
+    if(!raw.trim()) continue;
+    const cols = parseCSVLine(raw);
+    const champ   = (cols[idx.championName] || "").trim();
+    const placeS  = (cols[idx.placement] || "").trim();
+    const matchId = (cols[idx.matchId] || "").trim();
+    const puuid   = (cols[idx.puuid] || "").trim();
+    const idsS    = (cols[idx.augmentIds] || "").trim();
+    const namesS  = (cols[idx.augmentNames] || "").trim();
+    if(!champ || !placeS || !idsS || !namesS) continue;
+
+    if(matchId && puuid){
+      const key = `${matchId}|${puuid}`;
+      if(seenParticipants.has(key)) continue;
+      seenParticipants.add(key);
+    }
+
+    const placement = parseInt(placeS, 10);
+    if(Number.isNaN(placement)) continue;
+
+    const ids   = idsS.split("|").map(s=>s.trim()).filter(Boolean);
+    const names = namesS.split("|").map(s=>s.trim());
+
+    const C = ensureChamp(champ);
+    C.totalGames += 1;
+    C.sumPlacements += placement;
+    if(placement === 1) C.wins += 1;
+    overallStats.totalGames += 1;
+    overallStats.sumPlacements += placement;
+    if(placement === 1) overallStats.wins += 1;
+
+    const key = `${matchId}|${puuid}`;
+    let items = itemsByKey.get(key) || [];
+    if(items.length === 0 && idx.itemIds !== undefined){
+      const itemStr = (cols[idx.itemIds] || "").trim();
+      if(itemStr){
+        items = itemStr
+          .split("|")
+          .map(s=>s.trim())
+          .filter(x=>x && x !== "0");
+        if(items.length){
+          itemsByKey.set(key, items);
+        }
+      }
+    }
+    addGlobalItemStats(champ, placement, items);
+
+    if(!gamesByChamp.has(champ)){
+      gamesByChamp.set(champ, []);
+    }
+    gamesByChamp.get(champ).push({
+      matchId,
+      puuid,
+      placement,
+      augIds: ids,
+      augNames: names,
+      items,
+      championName: champ
+    });
+    allGames.push({
+      matchId,
+      puuid,
+      placement,
+      augIds: ids,
+      augNames: names,
+      items,
+      championName: champ
+    });
+
+    if(!matchesById.has(matchId)){
+      matchesById.set(matchId, []);
+    }
+    matchesById.get(matchId).push({ championName: champ, placement });
+
+    ids.forEach((id, j)=>{
+      const meta = augMetaById.get(id);
+      const nm   = names[j] || (meta ? meta.name : id);
+      const rar  = meta ? meta.rarity : "unknown";
+      if(!C.aug.has(id)){
+        C.aug.set(id, {id, name:nm, rarity:rar, games:0, wins:0, sumPlacements:0, matches:[]});
+      }
+      const A = C.aug.get(id);
+      A.games += 1;
+      A.sumPlacements += placement;
+      if(placement === 1) A.wins += 1;
+      A.matches.push({matchId, placement, puuid, items});
+
+      if(!overallStats.aug.has(id)){
+        overallStats.aug.set(id, {id, name:nm, rarity:rar, games:0, wins:0, sumPlacements:0, matches:[]});
+      }
+      const OA = overallStats.aug.get(id);
+      OA.games += 1;
+      OA.sumPlacements += placement;
+      if(placement === 1) OA.wins += 1;
+      OA.matches.push({matchId, placement, puuid, items, championName: champ});
+    });
+  }
+
+  // Compute duo partner stats (baseline is statsByChamp)
+  for(const [matchId, plist] of matchesById.entries()){
+    if(!plist || plist.length < 2) continue;
+    const byPlace = new Map();
+    for(const r of plist){
+      const p = r.placement;
+      if(!byPlace.has(p)) byPlace.set(p, []);
+      byPlace.get(p).push(r);
+    }
+    for(const team of byPlace.values()){
+      if(!team || team.length < 2) continue;
+      for(let i=0;i<team.length;i++){
+        for(let j=0;j<team.length;j++){
+          if(i === j) continue;
+          const ci = team[i].championName;
+          const cj = team[j].championName;
+          // skip pairing identical champions to avoid self/duplicate duos
+          if(ci === cj) continue;
+          const p = team[i].placement;
+          if(!duoPartners.has(ci)){
+            duoPartners.set(ci, new Map());
+          }
+          const m = duoPartners.get(ci);
+          if(!m.has(cj)){
+            m.set(cj, {games:0, sumPlacements:0, wins:0});
+          }
+          const s = m.get(cj);
+          s.games += 1;
+          s.sumPlacements += p;
+          if(p === 1) s.wins += 1;
+
+          // track counters: opponent placements
+          if(!counters.has(ci)){
+            counters.set(ci, new Map());
+          }
+          const oppMap = counters.get(ci);
+          if(!oppMap.has(cj)){
+            oppMap.set(cj, {games:0, sumPlacements:0, wins:0});
+          }
+          const opp = oppMap.get(cj);
+          opp.games += 1;
+          opp.sumPlacements += team[j].placement;
+          if(team[j].placement === 1) opp.wins += 1;
+        }
+      }
+    }
+  }
+
+  scrubDuoData();
+  duoReady = true;
+
+  allChamps = [...statsByChamp.keys()].sort((a,b)=>a.localeCompare(b));
+  const dl = document.querySelector("#champList");
+  if(dl){
+    dl.innerHTML = allChamps.map(c=>`<option value="${c}"></option>`).join("");
+  }
+  // do not auto-select; wait for user to pick a champ
+  currentChamp = null;
+}
+
+/* ============ Helper: choose champ based on search text ============ */
+function pickChampionFromSearch(){
+  const q = (champSearch.value || "").trim().toLowerCase();
+  if(!allChamps.length){
+    currentChamp = null;
+    return;
+  }
+  if(!q){
+    currentChamp = null;
+    return;
+  }
+  // exact (case-insensitive)
+  const exact = allChamps.find(c=>c.toLowerCase() === q);
+  if(exact){ currentChamp = exact; return; }
+  // substring match
+  const sub = allChamps.find(c=>c.toLowerCase().includes(q));
+  currentChamp = sub || allChamps[0];
+}
+
+function renderAugDropdown(el, dropdown, filterText=""){
+  if(!dropdown) return;
+  const q = filterText.trim().toLowerCase();
+  let opts = [...augMetaById.values()].map(x=>x.name).filter(Boolean);
+  opts = Array.from(new Set(opts)); // unique
+  if(q){
+    opts = opts.filter(n=>n.toLowerCase().includes(q));
+  }
+  opts = opts.slice(0, 3);
+  dropdown.innerHTML = opts.map(n=>`<div class="typeOpt" data-name="${n}">${n}</div>`).join("");
+  dropdown.style.display = opts.length ? "block" : "none";
+}
+function renderChampDropdown(filterText=""){
+  if(!champDropdown) return;
+  const q = filterText.trim().toLowerCase();
+  let options = allChamps;
+  if(q){
+    options = allChamps.filter(c=>c.toLowerCase().includes(q));
+  }
+  const slice = options.slice(0, 50);
+  champDropdown.innerHTML = slice.map(c=>`<div class="typeOpt" data-name="${c}">${c}</div>`).join("");
+  champDropdown.style.display = slice.length ? "block" : "none";
+}
+
+function selectChampion(name){
+  champSearch.value = name;
+  currentChamp = name;
+  if(champDropdown) champDropdown.style.display = "none";
+  renderMain();
+}
+
+/* ============ Helpers for stats / trimming ============ */
+function renderStatsHeader(C){
+  const games = C?.totalGames ?? 0;
+  const avg = games ? (C.sumPlacements / games) : 0;
+  const win = games ? (100 * C.wins / games) : 0;
+  const gStr = games ? games.toLocaleString() : "—";
+  const aStr = games ? avg.toFixed(2) : "—";
+  const wStr = games ? win.toFixed(1) + "%" : "—";
+  if(statGames) statGames.textContent = gStr;
+  if(statAvg) statAvg.textContent   = aStr;
+  if(statWin) statWin.textContent   = wStr;
+  if(statGamesTop) statGamesTop.textContent = gStr;
+  if(statAvgTop) statAvgTop.textContent   = aStr;
+  if(statWinTop) statWinTop.textContent   = wStr;
+}
+
+function filterGamesForQueries(champ, q1, q2, excludes){
+  const base = champ ? (gamesByChamp.get(champ) || []) : allGames;
+  const queries = [];
+  if(q1) queries.push(q1.toLowerCase());
+  if(q2) queries.push(q2.toLowerCase());
+  const excludeTerms = (excludes || []).map(x=>x.toLowerCase()).filter(Boolean);
+  if(!queries.length && !excludeTerms.length) return base;
+
+  const matchGame = (g, q)=>{
+    const hayAug = (g.augNames || []).map(n=>String(n).toLowerCase());
+    const hayAugIds = (g.augIds || []).map(id=>String(id).toLowerCase());
+    const hayItems = (g.items || []).map(id=>{
+      const nm = itemNameById.get(String(id)) || String(id);
+      return nm.toLowerCase();
+    });
+    const hayItemIds = (g.items || []).map(id=>String(id).toLowerCase());
+
+    if(hayAug.some(n=>n.includes(q))) return true;
+    if(hayAugIds.some(id=>id.includes(q))) return true;
+    if(hayItems.some(n=>n.includes(q))) return true;
+    if(hayItemIds.some(id=>id.includes(q))) return true;
+    return false;
+  };
+
+  return base.filter(g=>{
+    const okInclude = queries.length ? queries.every(q=>matchGame(g, q)) : true;
+    if(!okInclude) return false;
+    if(!excludeTerms.length) return true;
+    // Exclude if any term matches aug/item ids/names
+    return !excludeTerms.some(term=>matchGame(g, term));
+  });
+}
+
+function buildAugMapFromGames(games){
+  const map = new Map();
+  for(const g of games){
+    const placement = g.placement || 0;
+    const augIds = g.augIds || [];
+    const augNames = g.augNames || [];
+    for(let i=0;i<augIds.length;i++){
+      const aid = String(augIds[i] || "");
+      if(!aid) continue;
+      if(!map.has(aid)){
+        const meta = augMetaById.get(aid);
+        map.set(aid, {
+          id: aid,
+          name: augNames[i] || (meta ? meta.name : aid),
+          rarity: meta ? meta.rarity : "unknown",
+          games: 0,
+          wins: 0,
+          sumPlacements: 0,
+          matches: []
+        });
+      }
+      const entry = map.get(aid);
+      entry.games += 1;
+      entry.sumPlacements += placement;
+      if(placement === 1) entry.wins += 1;
+      entry.matches.push({
+        matchId: g.matchId,
+        puuid: g.puuid,
+        placement,
+        augIds: g.augIds,
+        augNames: g.augNames,
+        items: g.items
+      });
+    }
+  }
+  return map;
+}
+
+function trimAndFilter(list){
+  let arr = [...list];
+  // trim bottom % by usage
+  const pct = Math.max(0, Math.min(90, parseInt(trimPctEl.value || "0", 10)));
+  arr.sort((a,b)=>b.games - a.games);
+  if(arr.length > 4 && pct > 0){
+    const keep = Math.ceil(arr.length * (1 - pct/100));
+    arr = arr.slice(0, keep);
+  }
+  // min games
+  const mg = Math.max(0, parseInt(minGamesEl.value || "0", 10));
+  arr = arr.filter(x=>x.games >= mg);
+  // sort: mode determines ordering
+  arr.sort((a,b)=>{
+    const avgA = a.sumPlacements / Math.max(1, a.games);
+    const avgB = b.sumPlacements / Math.max(1, b.games);
+    const dir = augSortDir === "asc" ? 1 : -1;
+    if(augSortKey === "games"){
+      if(b.games !== a.games) return dir * (b.games - a.games);
+      if(Math.abs(avgA - avgB) > 1e-9) return avgA - avgB;
+      return a.name.localeCompare(b.name);
+    }else{
+      if(Math.abs(avgA - avgB) > 1e-9) return dir * (avgA - avgB);
+      if(b.games !== a.games) return b.games - a.games;
+      return a.name.localeCompare(b.name);
+    }
+  });
+  return arr;
+}
+
+function formatItems(items){
+  if(!items || !items.length) return "—";
+  return items
+    .map(id => itemNameById.get(String(id)) || String(id))
+    .join(" | ");
+}
+
+function buildPlacementSummary(matches){
+  const dist = new Array(8).fill(0);
+  let total = 0;
+  for(const m of matches){
+    const p = m.placement;
+    if(!p || p < 1 || p > 8) continue;
+    dist[p-1] += 1;
+    total += 1;
+  }
+  if(!total) return "";
+  const rows = dist.map((cnt, i)=>{
+    const pct = total ? (100 * cnt / total) : 0;
+    return `
+      <div class="dist-row">
+        <span class="dist-label">${i+1}</span>
+        <div class="dist-bar"><div class="dist-fill" style="width:${pct.toFixed(1)}%"></div></div>
+        <span class="dist-pct">${pct.toFixed(0)}%</span>
+      </div>`;
+  }).join("");
+  return `
+    <div class="sub" style="margin-top:8px;margin-bottom:4px">Placement distribution (these games)</div>
+    <div>${rows}</div>
+  `;
+}
+
+function buildAugItemStats(matches, minGames){
+  const byItemNon = new Map();  // non-prismatic + boots (with optional first N)
+  const byItemPris = new Map(); // prismatic (always all items)
+  for(const m of matches){
+    const placement = m.placement;
+    if(!placement) continue;
+    const itemsRaw = m.items || [];
+    if(!itemsRaw.length) continue;
+
+    // non-prismatic/boots: respect first-N toggle
+    const itemsNon = itemFirstN > 0 ? itemsRaw.slice(0, itemFirstN) : itemsRaw;
+    const seenNon = new Set();
+    for(const rawId of itemsNon){
+      const id = String(rawId);
+      if(!id || id === "0" || excludedItemIds.has(id)) continue;
+      if(seenNon.has(id)) continue;
+      seenNon.add(id);
+      if(prismaticItemIds.has(id)) continue; // keep pris separate
+      if(!byItemNon.has(id)){
+        byItemNon.set(id, {id, games:0, wins:0, sumPlacements:0});
+      }
+      const S = byItemNon.get(id);
+      S.games += 1;
+      S.sumPlacements += placement;
+      if(placement === 1) S.wins += 1;
+    }
+
+    // prismatic: always count full list
+    const seenPris = new Set();
+    for(const rawId of itemsRaw){
+      const id = String(rawId);
+      if(!id || id === "0" || excludedItemIds.has(id)) continue;
+      if(!prismaticItemIds.has(id)) continue;
+      if(seenPris.has(id)) continue;
+      seenPris.add(id);
+      if(!byItemPris.has(id)){
+        byItemPris.set(id, {id, games:0, wins:0, sumPlacements:0});
+      }
+      const P = byItemPris.get(id);
+      P.games += 1;
+      P.sumPlacements += placement;
+      if(placement === 1) P.wins += 1;
+    }
+  }
+
+  const mg = Math.max(0, parseInt(minGames || 0, 10));
+  let nonArr = [...byItemNon.values()];
+  let prisArr = [...byItemPris.values()];
+  if(mg > 0){
+    nonArr = nonArr.filter(x=>x.games >= mg);
+    prisArr = prisArr.filter(x=>x.games >= mg);
+  }
+  if(!nonArr.length && !prisArr.length) return "";
+
+  const boots = [];
+  const nonPris = [];
+  const pris = [];
+  for(const x of nonArr){
+    const idStr = String(x.id);
+    if(excludedItemIds.has(idStr)) continue;
+    if(bootsItemIds.has(idStr)) boots.push(x);
+    else nonPris.push(x);
+  }
+  for(const x of prisArr){
+    const idStr = String(x.id);
+    if(excludedItemIds.has(idStr)) continue;
+    pris.push(x);
+  }
+
+  // Top 10 most common non-prismatic items (by games desc)
+  nonPris.sort((a,b)=>{
+    if(b.games !== a.games) return b.games - a.games;
+    const avgA = a.sumPlacements / Math.max(1, a.games);
+    const avgB = b.sumPlacements / Math.max(1, b.games);
+    if(Math.abs(avgA - avgB) > 1e-9) return avgA - avgB;
+    return String(a.id).localeCompare(String(b.id));
+  });
+  const topNonPris = nonPris.slice(0, 10);
+
+  // Boots: sort by avg placement asc (then games desc)
+  boots.sort((a,b)=>{
+    const avgA = a.sumPlacements / Math.max(1, a.games);
+    const avgB = b.sumPlacements / Math.max(1, b.games);
+    if(Math.abs(avgA - avgB) > 1e-9) return avgA - avgB;
+    return b.games - a.games;
+  });
+
+  // Prismatic items: drop bottom 25% by games, then sort by avg placement asc
+  let prisToShow = [];
+  if(pris.length){
+    pris.sort((a,b)=>b.games - a.games);
+    const keep = Math.ceil(pris.length * 0.75);
+    prisToShow = pris.slice(0, keep);
+    prisToShow.sort((a,b)=>{
+      const avgA = a.sumPlacements / Math.max(1, a.games);
+      const avgB = b.sumPlacements / Math.max(1, b.games);
+      if(Math.abs(avgA - avgB) > 1e-9) return avgA - avgB;
+      return b.games - a.games;
+    });
+  }
+
+  const rowHtml = S=>{
+    const nm = itemNameById.get(String(S.id)) || String(S.id);
+    const avg = S.sumPlacements / Math.max(1, S.games);
+    const win = 100 * S.wins / Math.max(1, S.games);
+    return `
+      <tr>
+        <td>${nm}</td>
+        <td class="right">${avg.toFixed(2)}</td>
+        <td class="right">${win.toFixed(1)}%</td>
+        <td class="right">${S.games}</td>
+      </tr>`;
+  };
+
+  const nonPrisRows = topNonPris.map(rowHtml).join("");
+  const bootsRows = boots.map(rowHtml).join("");
+  const prisRows = prisToShow.map(rowHtml).join("");
+
+  // First prismatic item per game (by order)
+  const firstPrisMap = new Map(); // id -> {games,wins,sumPlacements}
+  for(const g of matches){
+    const placement = g.placement || 0;
+    const items = g.items || []; // always use full list for first prismatic
+    const firstPris = items.find(id=>prismaticItemIds.has(String(id)));
+    if(!firstPris) continue;
+    const key = String(firstPris);
+    if(!firstPrisMap.has(key)){
+      firstPrisMap.set(key, {id:key, games:0, wins:0, sumPlacements:0});
+    }
+    const fp = firstPrisMap.get(key);
+    fp.games += 1;
+    fp.sumPlacements += placement;
+    if(placement === 1) fp.wins += 1;
+  }
+  const firstPrisRowsArr = [...firstPrisMap.values()]
+    .filter(x=>x.games >= parseInt(minGames,10))
+    .sort((a,b)=>{
+      const avgA = a.sumPlacements / Math.max(1,a.games);
+      const avgB = b.sumPlacements / Math.max(1,b.games);
+      if(Math.abs(avgA-avgB) > 1e-9) return avgA - avgB;
+      return b.games - a.games;
+    })
+      .slice(0, 10)
+      .map(rowHtml)
+      .join("");
+
+  const hasNon = !!nonPrisRows;
+  const hasBoots = !!bootsRows;
+  const hasPris = !!prisRows;
+  const hasFirstPris = !!firstPrisRowsArr;
+
+  if(!hasNon && !hasBoots && !hasPris && !hasFirstPris) return "";
+
+  // choose table based on current view, fallback to first available
+  let view = itemViewMode;
+  if(view === "non" && !hasNon) view = hasPris ? "pris" : (hasBoots ? "boots" : "non");
+  if(view === "pris" && !hasPris && !hasFirstPris) view = hasNon ? "non" : (hasBoots ? "boots" : "pris");
+  if(view === "boots" && !hasBoots) view = hasNon ? "non" : (hasPris ? "pris" : "boots");
+
+  const viewLabel = view==="non" ? "Non-prismatic" : view==="pris" ? "Prismatic" : "Boots";
+  let tableForView = "";
+  let emptyNote = "";
+  if(view === "non"){
+    tableForView = nonPrisRows;
+  }else if(view === "boots"){
+    tableForView = bootsRows;
+  }else{
+    // prismatic view
+    if(firstPrisOnly){
+      if(hasFirstPris){
+        tableForView = firstPrisRowsArr;
+      }else{
+        tableForView = `<tr><td colspan="4" class="muted">No first-prismatic items meet the current filters/min games.</td></tr>`;
+      }
+    }else{
+      tableForView = prisRows || `<tr><td colspan="4" class="muted">No prismatic items meet the current filters/min games.</td></tr>`;
+    }
+  }
+
+  const prisToggle = ""; // removed all/first toggle for pris
+  const itemFirstToggle = "";
+
+  return `
+    <div style="margin-top:10px">
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px">
+        <div class="sub" style="margin:0">Top items in these games</div>
+        <div class="seg">
+          <button type="button" class="segbtn ${view==="non"?"seg-active":""}" data-itemview="non">Non-prismatic</button>
+          <button type="button" class="segbtn ${view==="pris"?"seg-active":""}" data-itemview="pris">Prismatic</button>
+          <button type="button" class="segbtn ${view==="boots"?"seg-active":""}" data-itemview="boots">Boots</button>
+        </div>
+        ${prisToggle}
+      </div>
+      <div class="sub" style="margin:6px 0 2px">
+        ${viewLabel}${view==="non" ? ` · Using all items per player` : ""}
+      </div>
+      <table class="sticky item-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th class="right">Avg</th>
+            <th class="right">Win%</th>
+            <th class="right">Games</th>
+          </tr>
+        </thead>
+        <tbody>${tableForView}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+function buildMatchesTab(matches, champ, pageIdx=0){
+  if(!matches || !matches.length){
+    return { html:`<div class="panel"><span class="muted">No matches match the current filters.</span></div>`, page:0, pages:1 };
+  }
+  // bucket by placement
+  const byPlacement = Array.from({length:8}, ()=>[]);
+  for(const m of matches){
+    const p = Math.max(1, Math.min(8, m.placement || 8));
+    byPlacement[p-1].push(m);
+  }
+  // sort each placement bucket by matchId for stability
+  byPlacement.forEach(arr=>arr.sort((a,b)=>String(a.matchId).localeCompare(String(b.matchId))));
+
+  const perPlacementPerPage = 3;
+  const maxPages = 4;
+  const pagesNeeded = Math.max(1, Math.min(maxPages,
+    Math.max(...byPlacement.map(arr=>Math.ceil(arr.length / perPlacementPerPage)))
+  ));
+
+  const page = Math.max(0, Math.min(pageIdx, pagesNeeded-1));
+  const pageMatches = [];
+  for(let p=0;p<8;p++){
+    const arr = byPlacement[p];
+    const slice = arr.slice(page*perPlacementPerPage, page*perPlacementPerPage + perPlacementPerPage);
+    pageMatches.push(...slice);
+  }
+
+  const rows = pageMatches.map(m=>{
+    const augNames = (m.augNames || []).join(" | ");
+    return `
+      <tr>
+        <td class="right">${m.placement ?? ""}</td>
+        <td>${augNames}</td>
+        <td class="right items-cell">${formatItems(m.items)}</td>
+      </tr>`;
+  }).join("");
+
+  const total = matches.length;
+  const title = champ ? `Matches for ${champ}` : "Matches";
+
+  const pager = pagesNeeded > 1
+    ? `
+      <div class="seg">
+        ${Array.from({length:pagesNeeded}, (_,i)=>`
+          <button class="segbtn ${i===page?"seg-active":""}" data-match-page="${i}">Page ${i+1}</button>
+        `).join("")}
+      </div>`
+    : "";
+
+  const html = `
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <h3 style="margin:0">${title}</h3>
+        <div class="sub">${total.toLocaleString()} matches · up to 24 per page (max 4 pages)</div>
+      </div>
+      ${pager ? `<div style="margin-top:6px">${pager}</div>` : ""}
+      <div class="matchTableWrap" style="margin-top:8px;">
+        <table class="sticky">
+          <thead>
+            <tr>
+              <th class="right" style="width:80px;">Placement</th>
+              <th>Augments</th>
+              <th class="right">Items</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+  return { html, page, pages: pagesNeeded };
+}
+
+function buildBestDuosSection(champ){
+  if(!duoReady) return "";
+  const base = statsByChamp.get(champ);
+  if(!base || !base.totalGames) return "";
+  const partnersMap = duoPartners.get(champ);
+  if(!partnersMap || !partnersMap.size) return "";
+
+  const baseGames = base.totalGames;
+  const baseAvg = base.sumPlacements / Math.max(1, baseGames);
+  const baseWin = base.wins / Math.max(1, baseGames);
+
+  const rows = [];
+  for(const [partner, s] of partnersMap.entries()){
+    if(partner === champ) continue;
+    const g = s.games;
+    if(g < 5) continue;
+    const avg = s.sumPlacements / Math.max(1, g);
+    const win = s.wins / Math.max(1, g);
+    const partnerStats = statsByChamp.get(partner);
+    const partnerAvg = partnerStats?.totalGames ? partnerStats.sumPlacements / Math.max(1, partnerStats.totalGames) : baseAvg;
+    const pairBaseline = (baseAvg + partnerAvg) / 2;
+    const delta = avg - pairBaseline; // negative = better (lower placement) than combined baseline
+    rows.push({partner, games:g, avg, win, delta});
+  }
+  if(!rows.length) return "";
+
+  const byAvg = rows.slice().sort((a,b)=>{
+    if(Math.abs(a.avg - b.avg) > 1e-9) return a.avg - b.avg;
+    if(b.games !== a.games) return b.games - a.games;
+    return a.partner.localeCompare(b.partner);
+  });
+  const byGames = rows.slice().sort((a,b)=>{
+    if(b.games !== a.games) return b.games - a.games;
+    if(Math.abs(a.avg - b.avg) > 1e-9) return a.avg - b.avg;
+    return a.partner.localeCompare(b.partner);
+  });
+
+  const topAvg = byAvg.slice(0, 5);
+  const topGames = byGames.slice(0, 5);
+  const makeBody = arr => arr.map(r=>{
+    const deltaStr = (r.delta >= 0 ? "+" : "") + r.delta.toFixed(3);
+    return `
+      <tr>
+        <td>${r.partner}</td>
+        <td class="right">${r.avg.toFixed(3)}</td>
+        <td class="right">${(r.win*100).toFixed(1)}%</td>
+        <td class="right">${r.games}</td>
+        <td class="right">${deltaStr}</td>
+      </tr>`;
+  }).join("") || `<tr><td colspan="5" class="muted">No duo data.</td></tr>`;
+
+  const avgActive = duoSubTab === "avg";
+  const gamesActive = duoSubTab === "games";
+
+  return `
+    <div class="panel duo-box">
+      <div class="panel-head">
+        <div>
+          <div class="sub">Partners for ${champ} (Delta = with-partner avg minus avg of both champs; negative is better)</div>
+          <h3 style="margin:2px 0 0">Best Duos</h3>
+        </div>
+        <div class="sub">Baseline: Avg ${baseAvg.toFixed(3)}, Win ${(baseWin*100).toFixed(1)}% over ${baseGames.toLocaleString()} games</div>
+      </div>
+      <div class="pill-switch" data-scope="duo">
+        <button class="pill-btn ${avgActive?"active":""}" data-duo-sub="avg">Best Avg</button>
+        <button class="pill-btn ${gamesActive?"active":""}" data-duo-sub="games">Most Games</button>
+      </div>
+      <div class="duo-pane ${avgActive?"active":""}" data-duo-pane="avg">
+        <table>
+          <thead>
+            <tr>
+              <th>Partner</th>
+              <th class="right">Avg Place</th>
+              <th class="right">Win%</th>
+              <th class="right">Games</th>
+              <th class="right">Delta Avg</th>
+            </tr>
+          </thead>
+          <tbody>${makeBody(topAvg)}</tbody>
+        </table>
+      </div>
+      <div class="duo-pane ${gamesActive?"active":""}" data-duo-pane="games">
+        <table>
+          <thead>
+            <tr>
+              <th>Partner</th>
+              <th class="right">Avg Place</th>
+              <th class="right">Win%</th>
+              <th class="right">Games</th>
+              <th class="right">Delta Avg</th>
+            </tr>
+          </thead>
+          <tbody>${makeBody(topGames)}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function buildBestCountersSection(champ){
+  const base = statsByChamp.get(champ);
+  if(!base || !base.totalGames) return "";
+  const oppMap = counters.get(champ);
+  if(!oppMap || !oppMap.size) return "";
+
+  const rows = [];
+  for(const [opp, s] of oppMap.entries()){
+    if(opp === champ) continue;
+    const g = s.games;
+    if(g < 5) continue;
+    const avg = s.sumPlacements / Math.max(1, g);
+    const win = s.wins / Math.max(1, g);
+    rows.push({opp, games:g, avg, win});
+  }
+  if(!rows.length) return "";
+
+  const byAvg = rows.slice().sort((a,b)=>{
+    if(Math.abs(b.avg - a.avg) > 1e-9) return b.avg - a.avg; // worst first
+    if(b.games !== a.games) return b.games - a.games;
+    return a.opp.localeCompare(b.opp);
+  });
+  const byGames = rows.slice().sort((a,b)=>{
+    if(b.games !== a.games) return b.games - a.games;
+    if(Math.abs(b.avg - a.avg) > 1e-9) return b.avg - a.avg;
+    return a.opp.localeCompare(b.opp);
+  });
+
+  const topWorst = byAvg.slice(0, 5);
+  const topGames = byGames.slice(0, 5);
+  const makeBody = arr => arr.map(r=>`
+    <tr>
+      <td>${r.opp}</td>
+      <td class="right">${r.avg.toFixed(3)}</td>
+      <td class="right">${(r.win*100).toFixed(1)}%</td>
+      <td class="right">${r.games}</td>
+    </tr>
+  `).join("") || `<tr><td colspan="4" class="muted">No counter data.</td></tr>`;
+
+  const worstActive = counterSubTab === "avg";
+  const gamesActive = counterSubTab === "games";
+
+  return `
+    <div class="panel duo-box">
+      <div class="panel-head">
+        <div>
+          <div class="sub">Opponents vs ${champ}</div>
+          <h3 style="margin:2px 0 0">Counters</h3>
+        </div>
+      </div>
+      <div class="pill-switch" data-scope="counter">
+        <button class="pill-btn ${worstActive?"active":""}" data-counter-sub="avg">Worst Avg</button>
+        <button class="pill-btn ${gamesActive?"active":""}" data-counter-sub="games">Most Games</button>
+      </div>
+      <div class="duo-pane ${worstActive?"active":""}" data-counter-pane="avg">
+        <table>
+          <thead>
+            <tr>
+              <th>Opponent</th>
+              <th class="right">Avg Place</th>
+              <th class="right">Win%</th>
+              <th class="right">Games</th>
+            </tr>
+          </thead>
+          <tbody>${makeBody(topWorst)}</tbody>
+        </table>
+      </div>
+      <div class="duo-pane ${gamesActive?"active":""}" data-counter-pane="games">
+        <table>
+          <thead>
+            <tr>
+              <th>Opponent</th>
+              <th class="right">Avg Place</th>
+              <th class="right">Win%</th>
+              <th class="right">Games</th>
+            </tr>
+          </thead>
+          <tbody>${makeBody(topGames)}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function buildPlacementSectionForChamp(champ){
+  if(!champ) return "";
+  const list = gamesByChamp.get(champ) || [];
+  if(!list.length) return "";
+  const placementHtml = buildPlacementSummary(list);
+  if(!placementHtml) return "";
+  return `
+    <div>
+      <div class="sub" style="margin-bottom:4px">Placement distribution (${champ})</div>
+      ${placementHtml}
+    </div>
+  `;
+}
+
+function renderItemResults(){
+  const resultsEl = document.querySelector("#itemResults");
+  if(!resultsEl) return;
+  const q = (itemSearchInput && itemSearchInput.value || "").trim().toLowerCase();
+  if(!q){
+    resultsEl.innerHTML = `<span class="muted">Type an item name to see stats.</span>`;
+    return;
+  }
+  if(!currentFilteredGames.length){
+    resultsEl.innerHTML = `<span class="muted">Select a champion and filters to see item stats.</span>`;
+    return;
+  }
+
+  // Build item stats from the currently filtered games only
+  const itemMap = new Map(); // id -> {id,games,wins,sumPlacements,champs:Map}
+  for(const g of currentFilteredGames){
+    const placement = g.placement || 0;
+    const champ = g.championName || g.champ || "";
+    const items = g.items || [];
+    for(const rawId of items){
+      const id = String(rawId || 0);
+      if(!id || id === "0") continue;
+      if(!itemMap.has(id)){
+        itemMap.set(id, {id, games:0, wins:0, sumPlacements:0, champs:new Map()});
+      }
+      const entry = itemMap.get(id);
+      entry.games += 1;
+      entry.sumPlacements += placement;
+      if(placement === 1) entry.wins += 1;
+
+      if(champ){
+        if(!entry.champs.has(champ)){
+          entry.champs.set(champ, {champ, games:0, wins:0, sumPlacements:0});
+        }
+        const c = entry.champs.get(champ);
+        c.games += 1;
+        c.sumPlacements += placement;
+        if(placement === 1) c.wins += 1;
+      }
+    }
+  }
+
+  const matches = [];
+  for(const entry of itemMap.values()){
+    const id = String(entry.id);
+    const nm = itemNameById.get(id) || id;
+    const hay = (nm + " " + id).toLowerCase();
+    if(hay.includes(q)){
+      matches.push({entry, name:nm});
+    }
+  }
+  if(!matches.length){
+    resultsEl.innerHTML = `<span class="muted">No items matching “${q}” in the current filters.</span>`;
+    return;
+  }
+  matches.sort((a,b)=>b.entry.games - a.entry.games);
+  const sel = matches[0].entry;
+  const selName = matches[0].name;
+
+  const games = sel.games;
+  const avg = games ? (sel.sumPlacements / games) : 0;
+  const win = games ? (100 * sel.wins / games) : 0;
+
+  const champsArr = [...sel.champs.values()];
+  champsArr.sort((a,b)=>{
+    const avgA = a.sumPlacements / Math.max(1, a.games);
+    const avgB = b.sumPlacements / Math.max(1, b.games);
+    if(Math.abs(avgA - avgB) > 1e-9) return avgA - avgB;
+    return b.games - a.games;
+  });
+
+  const topChamps = champsArr.slice(0, 20);
+  const rows = topChamps.map(ch=>{
+    const cGames = ch.games;
+    const cAvg = cGames ? (ch.sumPlacements / cGames) : 0;
+    const cWin = cGames ? (100 * ch.wins / cGames) : 0;
+    return `
+      <tr>
+        <td>${ch.champ}</td>
+        <td class="right">${cAvg.toFixed(2)}</td>
+        <td class="right">${cWin.toFixed(1)}%</td>
+        <td class="right">${cGames}</td>
+      </tr>`;
+  }).join("");
+
+  resultsEl.innerHTML = `
+    <div class="sub" style="margin-bottom:4px">
+      ${selName} • ${games.toLocaleString()} games • Avg ${avg.toFixed(2)} • Win ${win.toFixed(1)}%
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Champion</th>
+          <th class="right">Avg Place</th>
+          <th class="right">Win%</th>
+          <th class="right">Games</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>
+  `;
+}
+
+function makeAugRow(a){
+  const avg = a.sumPlacements / Math.max(1, a.games);
+  const win = 100 * a.wins / Math.max(1, a.games);
+  return `
+    <tr class="click" data-aug-id="${a.id}" data-aug-name="${a.name}">
+      <td>${a.name}</td>
+      <td class="right">${avg.toFixed(3)}</td>
+      <td class="right">${win.toFixed(1)}%</td>
+      <td class="right">${a.games}</td>
+    </tr>`;
+}
+
+function tableFor(title, rarityKey, rows){
+  const tagCls = rarityKey==="silver"?"silver":rarityKey==="gold"?"gold":"pris";
+  const avgIndicator = augSortKey === "avg" ? (augSortDir === "asc" ? "↑" : "↓") : "";
+  const gamesIndicator = augSortKey === "games" ? (augSortDir === "asc" ? "↑" : "↓") : "";
+  return `
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <h3 style="margin:0">${title}</h3>
+        <span class="tag ${tagCls}">${rarityKey}</span>
+      </div>
+      ${
+        rows.length===0
+        ? `<div class="muted">No augments match the current filters.</div>`
+        : `<table class="sticky">
+            <thead>
+              <tr>
+                <th>Augment</th>
+                <th class="right sortable ${augSortKey==="avg"?"sort-active":""}" data-sort="avg">Avg Place ${avgIndicator}</th>
+                <th class="right">Win%</</th>
+                <th class="right sortable ${augSortKey==="games"?"sort-active":""}" data-sort="games">Games ${gamesIndicator}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(makeAugRow).join("")}
+            </tbody>
+          </table>`
+      }
+    </div>`;
+}
+
+/* ============ Show matches panel ============ */
+function showMatches(champ, augmentId){
+  // Disable inline match drawer when using tabs; matches live in Matches tab now
+  matchesPanel.innerHTML = "";
+  matchesPanel.style.display = "none";
+  currentMatchContext = null;
+  return;
+  const C = statsByChamp.get(champ);
+  if(!C){ matchesPanel.innerHTML = ""; return; }
+  const A = C.aug.get(augmentId);
+  if(!A){ matchesPanel.innerHTML = ""; return; }
+
+  const augQuery  = (augSearch.value  || "").trim().toLowerCase();
+  const augQuery2 = (augSearch2.value || "").trim().toLowerCase();
+  const excludeTerms = currentExcludeTerms();
+
+  let list = A.matches || [];
+  if(augQuery || augQuery2 || excludeTerms.length){
+    const filteredGames = filterGamesForQueries(champ, augQuery, augQuery2, excludeTerms);
+    const filteredKeys = new Set(filteredGames.map(g=>`${g.matchId}|${g.puuid}`));
+    list = list.filter(m => filteredKeys.has(`${m.matchId}|${m.puuid}`));
+  }
+
+  const total = list.length;
+  // cap to 24 rows, trying to include up to 3 per placement 1-8
+  const capped = [];
+  const perPlacement = new Map();
+  for(const m of list){
+    const p = m.placement || 0;
+    const cnt = perPlacement.get(p) || 0;
+    if(cnt < 3){
+      capped.push(m);
+      perPlacement.set(p, cnt + 1);
+    }
+    if(capped.length >= 24) break;
+  }
+  const rows = capped.map((m, idx)=>`
+    <tr data-row-idx="${idx}">
+      <td>${m.matchId}</td>
+      <td class="right">${m.placement}</td>
+      <td class="right items-cell">${formatItems(m.items)}</td>
+    </tr>
+  `).join("");
+
+  matchesPanel.innerHTML = `
+    <div class="panel match-panel" style="margin-top:8px">
+      <h3 style="margin:0 0 4px">Matches for ${champ} - ${A.name}</h3>
+      <div class="match-meta">Showing ${capped.length} of ${total} matches (max 3 per placement, up to 24 total).</div>
+      <div class="matchRight">
+        <table class="sticky match-table">
+          <thead><tr><th>Match ID</th><th class="right">Placement</th><th class="right">Items</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </div>`;
+  matchesPanel.style.display = "block";
+  if(typeof matchesPanel.scrollIntoView === "function"){
+    matchesPanel.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+}
+
+/* ============ Main render ============ */
+function renderMain(){
+  if(!allChamps.length){
+    main.innerHTML = `<div class="panel"><span class="muted">No data loaded.</span></div>`;
+    matchesPanel.innerHTML = "";
+    renderStatsHeader(null);
+    return;
+  }
+
+  pickChampionFromSearch();
+  const champ = currentChamp;
+  const C = champ ? statsByChamp.get(champ) : overallStats;
+
+  if(!C || (!champ && !overallStats.totalGames)){
+    main.innerHTML = `
+      <div class="panel">
+        <span class="muted">Select a champion above to view augments.</span>
+      </div>`;
+    matchesPanel.innerHTML = "";
+    matchesPanel.style.display = "none";
+    if(duoCounterPanel){
+      duoCounterPanel.innerHTML = `<div class="muted">Select a champion to see duos and counters.</div>`;
+    }
+    renderStatsHeader(null);
+    currentFilteredGames = [];
+    return;
+  }
+  const augQuery  = (augSearch.value  || "").trim().toLowerCase();
+  const augQuery2 = (augSearch2.value || "").trim().toLowerCase();
+  const excludeTerms = currentExcludeTerms();
+
+  const filteredGames = filterGamesForQueries(champ, augQuery, augQuery2, excludeTerms);
+  currentFilteredGames = filteredGames;
+  const filteredKeys = new Set(filteredGames.map(g=>`${g.matchId}|${g.puuid}`));
+
+  if(augQuery || augQuery2 || excludeTerms.length){
+    let totalGames = filteredGames.length;
+    let sumPlacements = 0;
+    let wins = 0;
+    for(const g of filteredGames){
+      sumPlacements += g.placement || 0;
+      if(g.placement === 1) wins += 1;
+    }
+    renderStatsHeader({ totalGames, sumPlacements, wins });
+  }else{
+    renderStatsHeader(C);
+  }
+
+  // choose aug source: if any aug/exclude filters, rebuild from filteredGames to avoid missing matches in precomputed
+  const augSource = (augQuery || augQuery2 || excludeTerms.length)
+    ? buildAugMapFromGames(filteredGames)
+    : C.aug;
+
+  const byRar = {silver:[], gold:[], prismatic:[]};
+  for(const a of augSource.values()){
+    const derived = {
+      id: a.id,
+      name: a.name,
+      rarity: a.rarity,
+      games: a.games,
+      wins: a.wins,
+      sumPlacements: a.sumPlacements,
+      matches: a.matches || []
+    };
+
+    if(derived.rarity==="silver") byRar.silver.push(derived);
+    else if(derived.rarity==="gold") byRar.gold.push(derived);
+    else if(derived.rarity==="prismatic") byRar.prismatic.push(derived);
+  }
+
+  const s = trimAndFilter(byRar.silver);
+  const g = trimAndFilter(byRar.gold);
+  const p = trimAndFilter(byRar.prismatic);
+
+  // Item panel respects current filters (champ + aug/exclude)
+  const itemsSectionHtml = buildAugItemStats(filteredGames, minGamesEl.value || "0");
+  const duosSectionHtml = champ ? buildBestDuosSection(champ) : "";
+  const countersSectionHtml = champ ? buildBestCountersSection(champ) : "";
+  const placementSectionHtml = champ ? buildPlacementSectionForChamp(champ) : "";
+
+  const augPieces = [];
+  if(augQuery) augPieces.push(`“${augQuery}”`);
+  if(augQuery2) augPieces.push(`“${augQuery2}”`);
+  const augLabel = augPieces.length
+    ? `Games containing ${augPieces.join(" and ")}`
+    : (champ ? "All games for this champion" : "All games (all champions)");
+
+  const overviewHtml = `
+    <div class="panel" style="display:flex;justify-content:space-between;align-items:center">
+      <h2 style="margin:0">${champ || "All champions"}</h2>
+      <div class="sub">
+        ${augLabel}
+        • Min games ${minGamesEl.value}
+        • Trim ${trimPctEl.value}%
+      </div>
+    </div>
+    <div class="rarGrid">
+      ${tableFor("🟩 Silver", "silver", s)}
+      ${tableFor("🟨 Gold", "gold", g)}
+      ${tableFor("🟪 Prismatic", "prismatic", p)}
+    </div>
+    ${
+      itemsSectionHtml
+        ? `<div class="panel">${itemsSectionHtml}</div>`
+        : ""
+    }
+  `;
+
+  const matchesTab = buildMatchesTab(filteredGames, champ, currentMatchPage);
+  currentMatchPage = matchesTab.page;
+  const matchesTabHtml = matchesTab.html;
+  const tabsHtml = `
+    <div class="tabbar">
+      <button class="tab-btn ${currentTab==="overview"?"active":""}" data-tab="overview">Overview</button>
+      <button class="tab-btn ${currentTab==="matches"?"active":""}" data-tab="matches">Matches</button>
+    </div>
+  `;
+
+  if(currentTab === "matches"){
+    matchesPanel.innerHTML = "";
+    matchesPanel.style.display = "none";
+    currentMatchContext = null;
+  }
+
+  main.innerHTML = tabsHtml + (currentTab === "matches" ? matchesTabHtml : overviewHtml);
+
+  if(duoCounterPanel){
+    if(champ && (duosSectionHtml || countersSectionHtml)){
+      const grid = `
+        <div class="duo-grid">
+          ${duosSectionHtml || ""}
+          ${countersSectionHtml || ""}
+        </div>
+        ${placementSectionHtml ? `<div class="panel" style="margin-top:8px">${placementSectionHtml}</div>` : ""}
+      `;
+      duoCounterPanel.innerHTML = grid;
+
+      duoCounterPanel.querySelectorAll("[data-duo-sub]").forEach(btn=>{
+        btn.addEventListener("click", ()=>{
+          const val = btn.getAttribute("data-duo-sub");
+          if(val && val !== duoSubTab){
+            duoSubTab = val;
+            renderMain();
+          }
+        });
+      });
+      duoCounterPanel.querySelectorAll("[data-counter-sub]").forEach(btn=>{
+        btn.addEventListener("click", ()=>{
+          const val = btn.getAttribute("data-counter-sub");
+          if(val && val !== counterSubTab){
+            counterSubTab = val;
+            renderMain();
+          }
+        });
+      });
+    }else{
+      duoCounterPanel.innerHTML = `<span class="muted">Select a champion to see duos and counters.</span>`;
+    }
+  }
+
+  main.querySelectorAll("tr.click").forEach(tr=>{
+    tr.addEventListener("click", ()=>{
+      const augId = tr.getAttribute("data-aug-id");
+      const augName = (tr.getAttribute("data-aug-name") || "").trim();
+      if(augName){
+        const cur = (augSearch.value || "").trim().toLowerCase();
+        if(cur === augName.toLowerCase()){
+          // toggle off
+          augSearch.value = "";
+          matchesPanel.innerHTML = "";
+          matchesPanel.style.display = "none";
+          renderMain();
+          return;
+        }else{
+          augSearch.value = augName;
+        }
+      }
+      renderMain();
+      showMatches(champ || "", augId);
+    });
+  });
+
+  // auto-clear matches if aug search changed drastically
+  if(!augQuery && !augQuery2) matchesPanel.innerHTML = "";
+
+  // tab switching
+  main.querySelectorAll(".tab-btn").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const tab = btn.getAttribute("data-tab");
+      if(tab && tab !== currentTab){
+        currentTab = tab;
+        currentMatchContext = null;
+        renderMain();
+      }
+    });
+  });
+}
+
+/* ============ Init ============ */
+async function init(){
+  try{
+    main.innerHTML = `<div class="panel"><span class="muted">Loading augments and participants…</span></div>`;
+    // Start loading item names in the background (DDragon + local JSON),
+    // so we don't block initial page load on network.
+    loadItemNames();
+
+    await loadAugments();
+    await loadItems();
+    await loadParticipants();
+    renderAugUserPanel();
+    champSearch.value = "";
+    augSearch.value = "";
+    augSearch2.value = "";
+    renderMain();
+
+    // Item Explorer removed
+  }catch(err){
+    console.error(err);
+    main.innerHTML = `<div class="panel"><span class="muted">Failed to load data: ${err}</span></div>`;
+    if(loader){ loader.style.display = "none"; }
+  }
+  if(loader){ loader.style.display = "none"; }
+}
+
+// events
+const debouncedRender = debounce(()=>renderMain(), 200);
+augSearch.addEventListener("input", debouncedRender);
+augSearch2.addEventListener("input", debouncedRender);
+excludeSearch.addEventListener("input", ()=>{
+  const q = excludeSearch.value || "";
+  renderExcludeDropdown(q);
+  debouncedRender();
+});
+champSearch.addEventListener("input", ()=>{
+  const q = champSearch.value || "";
+  renderChampDropdown(q);
+  debouncedRender();
+});
+champSearch.addEventListener("focus", ()=>{
+  const q = champSearch.value || "";
+  renderChampDropdown(q);
+});
+champSearch.addEventListener("blur", ()=>{
+  setTimeout(()=>{ if(champDropdown) champDropdown.style.display = "none"; }, 120);
+});
+if(champDropdown){
+  champDropdown.addEventListener("click", (e)=>{
+    const opt = e.target.closest(".typeOpt");
+    if(!opt) return;
+    const name = opt.getAttribute("data-name");
+    if(name) selectChampion(name);
+  });
+}
+excludeSearch.addEventListener("focus", ()=>{
+  const q = (excludeSearch.value || "").trim();
+  if(q) renderExcludeDropdown(q);
+});
+excludeSearch.addEventListener("blur", ()=>{
+  setTimeout(()=>{ if(excludeDropdown) excludeDropdown.style.display = "none"; }, 150);
+});
+excludeSearch.addEventListener("keydown", (e)=>{
+  if(e.key === "Enter"){
+    const firstOpt = excludeDropdown && excludeDropdown.querySelector(".ex-opt")
+      ? excludeDropdown.querySelector(".ex-opt").getAttribute("data-name")
+      : "";
+    if(firstOpt){
+      e.preventDefault();
+      addExcludeTerm(firstOpt);
+    }
+  }
+});
+minGamesEl.addEventListener("change", ()=>renderMain());
+trimPctEl.addEventListener("change", ()=>renderMain());
+clearBtn.addEventListener("click", ()=>{
+  champSearch.value = "";
+  augSearch.value = "";
+  augSearch2.value = "";
+  excludeSearch.value = "";
+  appliedExcludeTerms = [];
+  if(excludeDropdown) excludeDropdown.style.display = "none";
+  renderMain();
+});
+
+// Augment dropdowns (filters 2/3)
+if(augDropdown){
+  augSearch.addEventListener("input", ()=>{
+    renderAugDropdown(augSearch, augDropdown, augSearch.value || "");
+    debouncedRender();
+  });
+  augSearch.addEventListener("focus", ()=>{
+    renderAugDropdown(augSearch, augDropdown, augSearch.value || "");
+  });
+  augSearch.addEventListener("blur", ()=>{
+    setTimeout(()=>{ augDropdown.style.display = "none"; }, 120);
+  });
+  augDropdown.addEventListener("click", (e)=>{
+    const opt = e.target.closest(".typeOpt");
+    if(!opt) return;
+    const name = opt.getAttribute("data-name");
+    augSearch.value = name || "";
+    augDropdown.style.display = "none";
+    debouncedRender();
+  });
+}
+if(augDropdown2){
+  augSearch2.addEventListener("input", ()=>{
+    renderAugDropdown(augSearch2, augDropdown2, augSearch2.value || "");
+    debouncedRender();
+  });
+  augSearch2.addEventListener("focus", ()=>{
+    renderAugDropdown(augSearch2, augDropdown2, augSearch2.value || "");
+  });
+  augSearch2.addEventListener("blur", ()=>{
+    setTimeout(()=>{ augDropdown2.style.display = "none"; }, 120);
+  });
+  augDropdown2.addEventListener("click", (e)=>{
+    const opt = e.target.closest(".typeOpt");
+    if(!opt) return;
+    const name = opt.getAttribute("data-name");
+    augSearch2.value = name || "";
+    augDropdown2.style.display = "none";
+    debouncedRender();
+  });
+}
+
+document.addEventListener("click", (e)=>{
+  const clearBtnEl = e.target.closest("[data-clear]");
+  if(clearBtnEl){
+    e.preventDefault();
+    e.stopPropagation();
+    const targetId = clearBtnEl.getAttribute("data-clear");
+    const inputEl = targetId ? document.getElementById(targetId) : null;
+    if(inputEl){
+      inputEl.value = "";
+      if(targetId.startsWith("exclude")){
+        appliedExcludeTerms = [];
+        if(excludeDropdown) excludeDropdown.style.display = "none";
+        const ex2 = document.getElementById("excludeDropdown2");
+        const ex3 = document.getElementById("excludeDropdown3");
+        if(ex2) ex2.style.display = "none";
+        if(ex3) ex3.style.display = "none";
+      }
+      if(targetId === "champSearch" && champDropdown) champDropdown.style.display = "none";
+      if(targetId === "augSearch" && augDropdown) augDropdown.style.display = "none";
+      if(targetId === "augSearch2" && augDropdown2) augDropdown2.style.display = "none";
+      debouncedRender();
+    }
+    return;
+  }
+  const th = e.target.closest("th[data-sort]");
+  if(th){
+    const mode = th.getAttribute("data-sort");
+    if(mode){
+      if(mode === augSortKey){
+        augSortDir = augSortDir === "asc" ? "desc" : "asc";
+      }else{
+        augSortKey = mode;
+        augSortDir = mode === "games" ? "desc" : "asc";
+      }
+      renderMain();
+    }
+    return;
+  }
+  const btn = e.target.closest("[data-itemview]");
+  if(btn){
+    const view = btn.getAttribute("data-itemview");
+    if(view && view !== itemViewMode){
+      itemViewMode = view;
+      renderMain();
+    }
+    return;
+  }
+  const pageBtn = e.target.closest("[data-match-page]");
+  if(pageBtn){
+    const idx = parseInt(pageBtn.getAttribute("data-match-page"), 10);
+    if(!Number.isNaN(idx) && idx !== currentMatchPage){
+      currentMatchPage = idx;
+      renderMain();
+    }
+  }
+});
+
+init();
+</script>
+</body>
+</html>
