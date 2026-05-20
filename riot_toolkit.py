@@ -52,8 +52,6 @@ ARENA_FIELDS = [
     "augmentNames",
     "itemIds",
 ]
-# Lightweight schema for per-participant item rows (used by UI)
-ITEM_FIELDS = ["matchId", "puuid", "championName", "placement", "itemIds"]
 
 DEFAULT_TIMEOUT = 15  # seconds
 
@@ -152,11 +150,13 @@ def puuid_to_recent_match_ids(
     session: Optional[requests.Session] = None,
     max_retries: int = 5,
     queue: Optional[int] = 1700,
+    start_time: Optional[int] = None,
 ) -> List[str]:
     """
     GET /lol/match/v5/matches/by-puuid/{puuid}/ids
     https://{router}.api.riotgames.com/lol/match/v5/matches/by-puuid/{puuid}/ids?start=0&count=50
     Router is one of: americas|europe|asia
+    start_time: optional unix epoch seconds — only return matches after this timestamp
     """
     router = _normalize_region(region)
     key = _get_api_key()
@@ -166,6 +166,8 @@ def puuid_to_recent_match_ids(
     params = {"start": int(start), "count": int(count)}
     if queue is not None:
         params["queue"] = int(queue)
+    if start_time is not None:
+        params["startTime"] = int(start_time)
 
     last_err = None
     for attempt in range(1, max_retries + 1):
@@ -286,18 +288,3 @@ def write_participants_csv(out_csv_path: str | Path, rows: List[Dict]):
             # Coerce all keys in schema to strings (some sources may pass None)
             safe_row = {k: ("" if r.get(k) is None else r.get(k)) for k in ARENA_FIELDS}
             writer.writerow(safe_row)
-
-
-def write_items_csv(out_csv_path: str | Path, rows: List[Dict]):
-    """
-    Append per-participant item rows to CSV using ITEM_FIELDS.
-    Expects rows to already contain itemIds joined by '|'.
-    """
-    out_path = Path(out_csv_path)
-    existed = out_path.exists()
-    with out_path.open("a", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=ITEM_FIELDS, extrasaction="ignore")
-        if not existed:
-            writer.writeheader()
-        for r in rows:
-            writer.writerow({k: ("" if r.get(k) is None else r.get(k)) for k in ITEM_FIELDS})

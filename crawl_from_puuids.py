@@ -22,6 +22,7 @@ import sys
 import time
 import os
 from collections import deque
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Set
@@ -31,7 +32,6 @@ from riot_toolkit import (
     puuid_to_recent_match_ids,
     load_augment_map,
     write_participants_csv,
-    write_items_csv,
 )
 
 logging.basicConfig(
@@ -113,16 +113,12 @@ def read_seed_puuids(csv_path: Path) -> List[str]:
 
 
 def render_progress(written_matches: int, target_matches: int) -> None:
-    """Lightweight console progress bar for long crawls (arena matches written)."""
     if target_matches and target_matches > 0:
         pct = min(100.0, 100.0 * written_matches / target_matches)
-        sys.stdout.write(
-            f"\rProgress: {written_matches:,}/{target_matches:,} arena matches written "
-            f"({pct:5.1f}%)"
-        )
+        logging.info("Progress: %s/%s arena matches written (%.1f%%)",
+                     f"{written_matches:,}", f"{target_matches:,}", pct)
     else:
-        sys.stdout.write(f"\rProgress: {written_matches:,} arena matches written")
-    sys.stdout.flush()
+        logging.info("Progress: %s arena matches written", f"{written_matches:,}")
 
 
 def is_arena_match(payload: dict, patch_prefixes: list[str] | None = None) -> bool:
@@ -190,12 +186,13 @@ def crawl_from_puuids(
     target_matches: int,
     *,
     out_csv: Path,
-    items_out_csv: Path,
     augment_json: Path,
     seen_matches_file: Path,
     resume_from_csv: Path | None,
     report_duplicates: bool,
     patch_prefixes: list[str] | None = None,
+    max_workers: int = 6,
+    start_time: int | None = None,
 ):
     region = region.lower()
     if region not in VALID_REGIONS:
@@ -223,69 +220,58 @@ def crawl_from_puuids(
     )
     last_progress = time.time()
 
-    while (target_matches <= 0 or len(st.seen_matches) < target_matches) and q:
-        puuid = q.popleft()
-        if puuid in st.seen_puuids:
-            continue
-        st.seen_puuids.add(puuid)
-
-        match_ids = puuid_to_recent_match_ids(st.region, puuid, count=60)
-        if not match_ids:
-            continue
-
-        # de-dupe early
-        unique_ids = []
-        for mid in match_ids:
-            total_candidates += 1
-            if mid in st.seen_matches:
-                total_duplicates += 1
+    with ThreadPoolExecutor(max_workers=max_workers) as pool:
+        while (target_matches <= 0 or arena_matches_written < target_matches) and q:
+            puuid = q.popleft()
+            if puuid in st.seen_puuids:
                 continue
-            unique_ids.append(mid)
+            st.seen_puuids.add(puuid)
 
-        if report_duplicates:
-            # In report-only mode we don't fetch; continue to expand queue minimally
-            logging.info("[dry-run] puuid=%s candidates=%d dup=%d unique=%d",
-                         puuid[:12], len(match_ids), len(match_ids) - len(unique_ids), len(unique_ids))
-            # still expand PUUIDs from the first unique match to sample graph breadth
-            # (no network calls here to keep it dry)
-            continue
-
-        for mid in unique_ids:
-            # Double-check safety
-            if mid in st.seen_matches:
+            match_ids = puuid_to_recent_match_ids(st.region, puuid, count=20, start_time=start_time)
+            if not match_ids:
                 continue
 
-            payload = fetch_match(st.region, mid)
-            # Mark any result as seen (even non-Arena) so we never re-try
-            st.seen_matches.add(mid)
-            seen_writer.add(mid)
+            # de-dupe early; pre-mark so concurrent fetches don't double-fetch
+            unique_ids = []
+            for mid in match_ids:
+                total_candidates += 1
+                if mid in st.seen_matches:
+                    total_duplicates += 1
+                    continue
+                unique_ids.append(mid)
+                st.seen_matches.add(mid)
 
-            if not payload or not is_arena_match(payload, patch_prefixes=None):
+            logging.info("puuid=%s  matches=%d  new=%d  queue=%d  written=%d",
+                         puuid[:12], len(match_ids), len(unique_ids), len(q), arena_matches_written)
+
+            if report_duplicates:
+                logging.info("[dry-run] puuid=%s candidates=%d dup=%d unique=%d",
+                             puuid[:12], len(match_ids), len(match_ids) - len(unique_ids), len(unique_ids))
                 continue
 
-            rows = extract_participant_rows(payload, augment_map)
-            if rows:
+            # Fetch all matches for this PUUID concurrently
+            futures = {pool.submit(fetch_match, st.region, mid): mid for mid in unique_ids}
+            for future in as_completed(futures):
+                mid = futures[future]
+                payload = future.result()
+                seen_writer.add(mid)
+
+                if not payload or not is_arena_match(payload):
+                    continue
+
+                rows = extract_participant_rows(payload, augment_map)
+                if rows:
+                    logging.info("Arena match %s patch=%s", mid, rows[0].get("patch", "?"))
                 if patch_prefixes:
                     rows = [
                         r for r in rows
                         if r.get("patch") and any(str(r["patch"]).startswith(pref) for pref in patch_prefixes)
                     ]
-                write_participants_csv(st.out_csv, rows)
-                item_rows = [
-                    {
-                        "matchId": r.get("matchId", ""),
-                        "puuid": r.get("puuid", ""),
-                        "championName": r.get("championName", ""),
-                        "placement": r.get("placement", ""),
-                        "itemIds": r.get("itemIds", ""),
-                    }
-                    for r in rows
-                ]
-                write_items_csv(items_out_csv, item_rows)
-                arena_matches_written += 1
-
-            if not report_duplicates:
-                render_progress(arena_matches_written, target_matches)
+                if rows:
+                    write_participants_csv(st.out_csv, rows)
+                    arena_matches_written += 1
+                    if arena_matches_written % 10 == 0:
+                        render_progress(arena_matches_written, target_matches)
                 if next_checkpoint and arena_matches_written >= next_checkpoint:
                     logging.info(
                         "Checkpoint: %d arena matches written (target %d). Seen IDs: %d",
@@ -295,23 +281,12 @@ def crawl_from_puuids(
                     )
                     next_checkpoint += max(500, target_matches // 10)
 
-            # periodic heartbeat so progress is visible even during slow batches
-            now = time.time()
-            if now - last_progress >= 10:
-                sys.stdout.write(
-                    f"\rProgress: {arena_matches_written:,}/{target_matches:,} arena matches written "
-                    f"| queue: {len(q):,} | seen matches: {len(st.seen_matches):,}"
-                )
-                sys.stdout.flush()
-                last_progress = now
+                for ppu in (payload.get("metadata", {}).get("participants", []) or []):
+                    if ppu and ppu not in st.seen_puuids:
+                        q.append(ppu)
 
-            # Expand graph with new PUUIDs from metadata
-            for ppu in (payload.get("metadata", {}).get("participants", []) or []):
-                if ppu and ppu not in st.seen_puuids:
-                    q.append(ppu)
-
-        if target_matches > 0 and arena_matches_written >= target_matches:
-            break
+            if target_matches > 0 and arena_matches_written >= target_matches:
+                break
 
     seen_writer.flush()
 
@@ -341,8 +316,10 @@ if __name__ == "__main__":
                     help="Dry-run: report how many candidate matches would be skipped; do not fetch details.")
     ap.add_argument("--patch-prefix", action="append", default=None,
                     help="Only include matches whose derived patch starts with any of these prefixes. Can be repeated.")
-    ap.add_argument("--items-out-csv", required=True,
-                    help="Required: write per-participant item rows to this CSV (fields: matchId,puuid,championName,placement,itemIds).")
+    ap.add_argument("--workers", type=int, default=6,
+                    help="Number of concurrent match-fetch threads (default: 6).")
+    ap.add_argument("--start-time", type=int, default=None,
+                    help="Unix epoch seconds — only fetch matches after this timestamp (e.g. patch release date).")
 
     args = ap.parse_args()
 
@@ -351,10 +328,11 @@ if __name__ == "__main__":
         args.region,
         args.target_matches,
         out_csv=Path(args.out_csv),
-        items_out_csv=Path(args.items_out_csv),
         augment_json=Path(args.augment_json),
         seen_matches_file=Path(args.seen_matches_file),
         resume_from_csv=(Path(args.resume_from_csv) if args.resume_from_csv else None),
         report_duplicates=bool(args.report_duplicates),
         patch_prefixes=args.patch_prefix,
+        max_workers=args.workers,
+        start_time=args.start_time,
     )

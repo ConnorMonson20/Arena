@@ -1,1250 +1,1322 @@
 [
-    {
-      "id": 205,
-      "nameTRA": "ADAPt",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ADAPt_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 1,
-      "nameTRA": "Accelerating Sorcery",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/AcceleratingSorcery_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 141,
-      "nameTRA": "All For You",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/AllForYou_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 309,
-      "nameTRA": "And My Axe!",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/AndMyAxe_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 2,
-      "nameTRA": "Apex Inventor",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ApexInventor_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 404,
-      "nameTRA": "404 Augment Not Found",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Augment404_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 405,
-      "nameTRA": "Augment 405",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Augment405_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 322,
-      "nameTRA": "Augmented Power",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Augmented_Power_Small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 4,
-      "nameTRA": "Back To Basics",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/BackToBasics_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 5,
-      "nameTRA": "Banner of Command",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/BannerOfCommand_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 180,
-      "nameTRA": "Big Brain",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/BigBrain_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 6,
-      "nameTRA": "Blade Waltz",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/BladeWaltz_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 200,
-      "nameTRA": "Blood Brother",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/BloodBrother_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 7,
-      "nameTRA": "Blunt Force",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/BluntForce_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 321,
-      "nameTRA": "Bodyguard",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Bodyguard_Small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 324,
-      "nameTRA": "Bravest of the Brave",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/BravestoftheBrave_Small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 103,
-      "nameTRA": "Bread And Butter",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/BreadAndButter_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 151,
-      "nameTRA": "Bread And Cheese",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/BreadAndCheese_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 150,
-      "nameTRA": "Bread And Jam",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/BreadAndJam_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 8,
-      "nameTRA": "Buckle Up",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/BuckleUp_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 9,
-      "nameTRA": "Buff Buddies",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/BuffBuddies_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 230,
-      "nameTRA": "Bullet Heaven",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/BulletHeaven_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 320,
-      "nameTRA": "Calculated Risk",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Calculated_Risk_Small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 10,
-      "nameTRA": "Cannon Fodder",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/CannonFodder_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 11,
-      "nameTRA": "Can't Touch This",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/CantTouchThis_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 12,
-      "nameTRA": "Castle",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Castle_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 13,
-      "nameTRA": "Celestial Body",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/CelestialBody_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 193,
-      "nameTRA": "Center of the Universe",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/CenterOfTheUniverse_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 323,
-      "nameTRA": "Cerberus",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Cerberus_Small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 166,
-      "nameTRA": "Chain Lightning",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ChainLightning_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 14,
-      "nameTRA": "Chauffeur",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Chauffeur_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 15,
-      "nameTRA": "Circle of Death",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/CircleOfDeath_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 110,
-      "nameTRA": "Clothesline",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Clothesline_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 310,
-      "nameTRA": "Clown College",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ClownCollege_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 16,
-      "nameTRA": "Combo Master",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ComboMaster_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 17,
-      "nameTRA": "Contract Killer",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ContractKiller_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 18,
-      "nameTRA": "Courage of the Colossus",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/CourageOfTheColossus_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 118,
-      "nameTRA": "Critical Healing",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/CriticalHealing_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 215,
-      "nameTRA": "Dark Blessing",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/DarkBlessing_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 19,
-      "nameTRA": "Dashing",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Dashing_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 20,
-      "nameTRA": "Dawnbringer's Resolve",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/DawnbringersResolve_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 217,
-      "nameTRA": "Deathtouch",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Deathtouch_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 21,
-      "nameTRA": "Defensive Maneuvers",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/DefensiveManeuvers_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 22,
-      "nameTRA": "Deft",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Deft_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 171,
-      "nameTRA": "Dematerialize",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Dematerialize_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 23,
-      "nameTRA": "Demon's Dance",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/DemonsDance_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 218,
-      "nameTRA": "Desecrator",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Desecrator_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 24,
-      "nameTRA": "Die Another Day",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/DieAnotherDay_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 25,
-      "nameTRA": "Dive Bomber",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/DiveBomber_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 301,
-      "nameTRA": "Divine Intervention",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SlowActingPainkillers_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 26,
-      "nameTRA": "Don't Blink",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/DontBlink_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 102,
-      "nameTRA": "Don't Chase",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/DontChase_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 219,
-      "nameTRA": "Doomsayer",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Doomsayer_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 134,
-      "nameTRA": "Draw Your Sword",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/DrawYourSword_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 216,
-      "nameTRA": "Dreadbringer",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Plaguebearer_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 225,
-      "nameTRA": "Dual Wield",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/DualWield_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 27,
-      "nameTRA": "Earthwake",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Earthwake_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 28,
-      "nameTRA": "Erosion",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Erosion_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 29,
-      "nameTRA": "Ethereal Weapon",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/EtherealWeapon_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 30,
-      "nameTRA": "Eureka",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Eureka_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 31,
-      "nameTRA": "Evocation",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Evocation_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 32,
-      "nameTRA": "Executioner",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Executioner_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 33,
-      "nameTRA": "Extendo-Arm",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ExtendoArm_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 34,
-      "nameTRA": "Fallen Aegis",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/FallenAegis_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 220,
-      "nameTRA": "Fan the Hammer",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/FanTheHammer_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 35,
-      "nameTRA": "Feel the Burn",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/FeelTheBurn_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 194,
-      "nameTRA": "Fey Magic",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/FeyMagic_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 229,
-      "nameTRA": "Fire Sale",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/FireSale_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 36,
-      "nameTRA": "Firebrand",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Firebrand_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 308,
-      "nameTRA": "Firefox",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Firfox_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 37,
-      "nameTRA": "First-Aid Kit",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/FirstAidKit_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 187,
-      "nameTRA": "Flashbang",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Flashbang_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 116,
-      "nameTRA": "Flashy",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Flashy_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 38,
-      "nameTRA": "From Beginning to End",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/FromBeginningToEnd_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 39,
-      "nameTRA": "Frost Wraith",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/FrostWraith_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 40,
-      "nameTRA": "Frozen Foundations",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/FrozenFoundations_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 222,
-      "nameTRA": "Fruits of Your Labor",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Fruitarian_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 213,
-      "nameTRA": "Fully Automated",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/FullyAutomated_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 234,
-      "nameTRA": "Gamba Anvil",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ThiefsGloves_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 195,
-      "nameTRA": "Giant Slayer",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/GiantSlayer_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 303,
-      "nameTRA": "Sacrifice: For Gold",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/GoHSacrificeFor_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 304,
-      "nameTRA": "Sacrifice: For Prismatic",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/GoHSacrificeFor_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 302,
-      "nameTRA": "Sacrifice: For Silver",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/GoHSacrificeFor_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 41,
-      "nameTRA": "Goliath",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Goliath_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 138,
-      "nameTRA": "Goredrink",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/GoreDrink_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 42,
-      "nameTRA": "Guilty Pleasure",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/GuiltyPleasure_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 241,
-      "nameTRA": "Hat Trick",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/HatTrick_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 181,
-      "nameTRA": "Heavy Hitter",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/HeavyHitter_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 207,
-      "nameTRA": "Hold Very Still",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/HoldVeryStill_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 198,
-      "nameTRA": "Holy Fire",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/HolyFire_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 105,
-      "nameTRA": "Homeguard",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Homeguard_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 44,
-      "nameTRA": "Ice Cold",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/IceCold_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 149,
-      "nameTRA": "Impassable",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Impassable_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 45,
-      "nameTRA": "Infernal Conduit",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/InfernalConduit_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 46,
-      "nameTRA": "Infernal Soul",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/InfernalSoul_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 47,
-      "nameTRA": "It's Critical",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ItsCritical_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 211,
-      "nameTRA": "It's Killing Time",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ItsKillingTime_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 48,
-      "nameTRA": "Jeweled Gauntlet",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/JeweledGauntlet_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 49,
-      "nameTRA": "Juice Box",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/JuiceBox_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 242,
-      "nameTRA": "Juice Press",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/JuicePress_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 50,
-      "nameTRA": "Keystone Conjurer",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/KeystoneConjurer_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 174,
-      "nameTRA": "Laser Eyes",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/LaserEyes_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 305,
-      "nameTRA": "Leg Day",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/LegDay_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 231,
-      "nameTRA": "Light Warden",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/LightWarden_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 51,
-      "nameTRA": "Light 'em Up!",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/LightEmUp_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 52,
-      "nameTRA": "Lightning Strikes",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/LightningStrikes_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 53,
-      "nameTRA": "Mad Scientist",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/MadScientist_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 133,
-      "nameTRA": "Magic Missile",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/MagicMissile_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 129,
-      "nameTRA": "Marksmage",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Marksmage_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 54,
-      "nameTRA": "Master of Duality",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/MasterOfDuality_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 55,
-      "nameTRA": "Midnight Express",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/MidnightExpress_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 56,
-      "nameTRA": "Mind to Matter",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/MindToMatter_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 104,
-      "nameTRA": "Minionmancer",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Minionmancer_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 172,
-      "nameTRA": "Mirror Image",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/MirrorImage_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 57,
-      "nameTRA": "Mountain Soul",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/MountainSoul_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 58,
-      "nameTRA": "Mystic Punch",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/MysticPunch_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 59,
-      "nameTRA": "Mythical",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Mythical_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 177,
-      "nameTRA": "Nesting Doll",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/NestingDoll_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 43,
-      "nameTRA": "Now You See Me",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/NowYouSeeMe_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 3,
-      "nameTRA": "Null Augment",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/CantTouchThis_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 251,
-      "nameTRA": "Numb to Pain",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/NumbToPain_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 109,
-      "nameTRA": "Oathsworn",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Oathsworn_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 60,
-      "nameTRA": "Ocean Soul",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/OceanSoul_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 61,
-      "nameTRA": "OK Boomerang",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/OKBoomerang_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 62,
-      "nameTRA": "Omni Soul",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/OmniSoul_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 208,
-      "nameTRA": "Orbital Laser",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/OrbitalLaser_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 63,
-      "nameTRA": "Outlaw's Grit",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/OutlawsGrit_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 311,
-      "nameTRA": "Overflow",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Overflow_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 317,
-      "nameTRA": "Pandora's Box",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Pandoras_Box_Small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 240,
-      "nameTRA": "Parasitic Mutation",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ParasiticMutation_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 175,
-      "nameTRA": "Parasitic Relationship",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ParasiticRelationship_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 306,
-      "nameTRA": "Parry",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/DontBlink_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 64,
-      "nameTRA": "Perseverance",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Perseverance_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 65,
-      "nameTRA": "Phenomenal Evil",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/PhenomenalEvil_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 224,
-      "nameTRA": "Prismatic Egg",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Quest_PrismaticEgg_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 66,
-      "nameTRA": "Quantum Computing",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/QuantumComputing_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 192,
-      "nameTRA": "Quest: Angel of Retribution",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Quest_AngelOfRetribution_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 318,
-      "nameTRA": "Quest: Mad Hatter",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Mad_Hatter_Small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 152,
-      "nameTRA": "Quest: Steel Your Heart",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Quest_SteelYourHeart_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 319,
-      "nameTRA": "Quest: Three Sacred Treasures",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ThreeSacredTreasures_Small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 154,
-      "nameTRA": "Quest: Urf's Champion",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Quest_UrfsChampion_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 156,
-      "nameTRA": "Quest: Wooglet's Witchcap",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Quest_WoogletsWitchcap_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 67,
-      "nameTRA": "Rabble Rousing",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/RabbleRousing_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 125,
-      "nameTRA": "Raid Boss",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/RaidBoss_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 68,
-      "nameTRA": "Recursion",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Recursion_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 69,
-      "nameTRA": "Repulsor",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Repulsor_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 165,
-      "nameTRA": "Restart",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Restart_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 70,
-      "nameTRA": "Restless Restoration",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/RestlessRestoration_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 170,
-      "nameTRA": "Scoped Weapons",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ScopedWeapons_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 71,
-      "nameTRA": "Scopier Weapons",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ScopierWeapons_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 115,
-      "nameTRA": "Scopiest Weapons",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ScopiestWeapons_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 72,
-      "nameTRA": "Searing Dawn",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SearingDawn_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 108,
-      "nameTRA": "Self Destruct",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SelfDestruct_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 120,
-      "nameTRA": "Serve Beyond Death",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ServeBeyondDeath_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 73,
-      "nameTRA": "Shadow Runner",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ShadowRunner_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 74,
-      "nameTRA": "Shrink Ray",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ShrinkRay_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 113,
-      "nameTRA": "Skilled Sniper",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SkilledSniper_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 136,
-      "nameTRA": "Slap Around",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SlapAround_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 307,
-      "nameTRA": "Sleep Dart",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ComboMaster_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 232,
-      "nameTRA": "Slime Time",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SlimeTime_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 250,
-      "nameTRA": "Slow and Steady",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SlowAndSteady_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 75,
-      "nameTRA": "Slow Cooker",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SlowCooker_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 176,
-      "nameTRA": "Snowball Fight!",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SnowballFight_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 76,
-      "nameTRA": "Sonic Boom",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SonicBoom_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 77,
-      "nameTRA": "Soul Siphon",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SoulSiphon_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 135,
-      "nameTRA": "Spellwake",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SpellWake_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 214,
-      "nameTRA": "Spin To Win",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SpinToWin_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 326,
-      "nameTRA": "Spirit Infusion",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Spirit_Infusion_Small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 78,
-      "nameTRA": "Spirit Link",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SpiritLink_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 204,
-      "nameTRA": "Stackosaurus Rex",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/StackosaurusRex_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 226,
-      "nameTRA": "Stats!",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Stats_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 227,
-      "nameTRA": "Stats on Stats!",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/StatsOnStats_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 228,
-      "nameTRA": "Stats on Stats on Stats!",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/StatsOnStatsOnStats_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 223,
-      "nameTRA": "Summoner Revolution",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SummonerRevolution_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 123,
-      "nameTRA": "Summoner's Roulette",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SummonersRoulette_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 239,
-      "nameTRA": "Symbiotic Mutation",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SymbioticMutation_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 79,
-      "nameTRA": "Symphony of War",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/SymphonyOfWar_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 313,
-      "nameTRA": "Tank Engine",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Tank_Engine_Small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 80,
-      "nameTRA": "Tank It Or Leave It",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/TankItOrLeaveIt_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 81,
-      "nameTRA": "Tap Dancer",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/TapDancer_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 82,
-      "nameTRA": "The Brutalizer",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/TheBrutalizer_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 83,
-      "nameTRA": "Thief's Gloves",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ThiefsGloves_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 84,
-      "nameTRA": "Thread the Needle",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ThreadTheNeedle_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 85,
-      "nameTRA": "Tormentor",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Tormentor_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 221,
-      "nameTRA": "Trailblazer",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Trailblazer_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 243,
-      "nameTRA": "Transmute: Chaos",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/TransmuteChaos_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 237,
-      "nameTRA": "Transmute: Gold",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/TransmuteGold_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 238,
-      "nameTRA": "Transmute: Prismatic",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/TransmutePrismatic_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 236,
-      "nameTRA": "Trickster Demon",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/TricksterDemon_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 86,
-      "nameTRA": "Trueshot Prodigy",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/TrueshotProdigy_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 107,
-      "nameTRA": "Twice Thrice",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/TwiceThrice_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 87,
-      "nameTRA": "Typhoon",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Typhoon_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 88,
-      "nameTRA": "Ultimate Revolution",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/UltimateRevolution_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 233,
-      "nameTRA": "Ultimate Roulette",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/UltimateRevolution_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 112,
-      "nameTRA": "Ultimate Unstoppable",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/UltimateUnstoppable_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 89,
-      "nameTRA": "Vanish",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Vanish_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 90,
-      "nameTRA": "Vengeance",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Vengeance_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 91,
-      "nameTRA": "Virtuous Cycle",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/VirtuousCycle_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 92,
-      "nameTRA": "Vulnerability",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Vulnerability_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 93,
-      "nameTRA": "Warmup Routine",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/WarmupRoutine_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 312,
-      "nameTRA": "We'll Be Right Back",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/WellBeRightBack_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 94,
-      "nameTRA": "Willing Sacrifice",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/WillingSacrifice_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 95,
-      "nameTRA": "Windspeaker's Blessing",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/WindspeakersBlessing_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 96,
-      "nameTRA": "Wisdom of Ages",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/WisdomOfAges_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 97,
-      "nameTRA": "Witchful Thinking",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/WitchfulThinking_small.png",
-      "rarity": "kSilver"
-    },
-    {
-      "id": 98,
-      "nameTRA": "With Haste",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/WithHaste_small.png",
-      "rarity": "kGold"
-    },
-    {
-      "id": 99,
-      "nameTRA": "Zhonya's Epiphany",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/ZhonyasEpiphany_small.png",
-      "rarity": "kPrismatic"
-    },
-    {
-      "id": 206,
-      "nameTRA": "escAPADe",
-      "augmentSmallIconPath": "/lol-game-data/assets/ASSETS/UX/Cherry/Augments/Icons/Escapade_small.png",
-      "rarity": "kSilver"   
-}
+  {
+    "id": 93,
+    "name": "Warmup Routine",
+    "rarity": 0,
+    "apiName": "WarmupRoutine"
+  },
+  {
+    "id": 89,
+    "name": "Vanish",
+    "rarity": 1,
+    "apiName": "Vanish"
+  },
+  {
+    "id": 359,
+    "name": "Lamb's Respite",
+    "rarity": 4,
+    "apiName": "GoHLamb"
+  },
+  {
+    "id": 166,
+    "name": "Chain Lightning",
+    "rarity": 2,
+    "apiName": "ChainLightning"
+  },
+  {
+    "id": 323,
+    "name": "Cerberus",
+    "rarity": 2,
+    "apiName": "Cerberus"
+  },
+  {
+    "id": 340,
+    "name": "Gain a Prismatic Stat Anvil",
+    "rarity": 4,
+    "apiName": "CraftingPrisStatAnvil"
+  },
+  {
+    "id": 87,
+    "name": "Typhoon",
+    "rarity": 0,
+    "apiName": "Typhoon"
+  },
+  {
+    "id": 108,
+    "name": "Self Destruct",
+    "rarity": 0,
+    "apiName": "SelfDestruct"
+  },
+  {
+    "id": 120,
+    "name": "Serve Beyond Death",
+    "rarity": 0,
+    "apiName": "ServeBeyondDeath"
+  },
+  {
+    "id": 327,
+    "name": "Undying Guard",
+    "rarity": 1,
+    "apiName": "UndyingGuard"
+  },
+  {
+    "id": 66,
+    "name": "Quantum Computing",
+    "rarity": 2,
+    "apiName": "QuantumComputing"
+  },
+  {
+    "id": 23,
+    "name": "Demon's Dance",
+    "rarity": 1,
+    "apiName": "DemonsDance"
+  },
+  {
+    "id": 21,
+    "name": "Defensive Maneuvers",
+    "rarity": 1,
+    "apiName": "DefensiveManeuvers"
+  },
+  {
+    "id": 243,
+    "name": "Transmute: Chaos",
+    "rarity": 2,
+    "apiName": "TransmuteChaos"
+  },
+  {
+    "id": 14,
+    "name": "Chauffeur",
+    "rarity": 2,
+    "apiName": "Chauffeur"
+  },
+  {
+    "id": 129,
+    "name": "Marksmage",
+    "rarity": 1,
+    "apiName": "Marksmage"
+  },
+  {
+    "id": 231,
+    "name": "Light Warden",
+    "rarity": 1,
+    "apiName": "LightWarden"
+  },
+  {
+    "id": 318,
+    "name": "Quest: Mad Hatter",
+    "rarity": 1,
+    "apiName": "Quest_MadHatter"
+  },
+  {
+    "id": 6,
+    "name": "Blade Waltz",
+    "rarity": 2,
+    "apiName": "BladeWaltz"
+  },
+  {
+    "id": 94,
+    "name": "Willing Sacrifice",
+    "rarity": 1,
+    "apiName": "WillingSacrifice"
+  },
+  {
+    "id": 308,
+    "name": "Firefox",
+    "rarity": 0,
+    "apiName": "Firefox"
+  },
+  {
+    "id": 223,
+    "name": "Summoner Revolution",
+    "rarity": 1,
+    "apiName": "SummonerRevolution"
+  },
+  {
+    "id": 44,
+    "name": "Ice Cold",
+    "rarity": 0,
+    "apiName": "IceCold"
+  },
+  {
+    "id": 214,
+    "name": "Spin To Win",
+    "rarity": 0,
+    "apiName": "SpinToWin"
+  },
+  {
+    "id": 5,
+    "name": "Banner of Command",
+    "rarity": 1,
+    "apiName": "BannerofCommand"
+  },
+  {
+    "id": 80,
+    "name": "Tank It Or Leave It",
+    "rarity": 0,
+    "apiName": "TankItOrLeaveIt"
+  },
+  {
+    "id": 342,
+    "name": "Level Augments",
+    "rarity": 4,
+    "apiName": "CraftingSellAugment"
+  },
+  {
+    "id": 97,
+    "name": "Witchful Thinking",
+    "rarity": 0,
+    "apiName": "WitchfulThinking"
+  },
+  {
+    "id": 154,
+    "name": "Quest: Urf's Champion",
+    "rarity": 1,
+    "apiName": "Quest_UrfsChampion"
+  },
+  {
+    "id": 369,
+    "name": "Craving For Power",
+    "rarity": 4,
+    "apiName": "GoHCravingForPower"
+  },
+  {
+    "id": 90,
+    "name": "Vengeance",
+    "rarity": 1,
+    "apiName": "Vengeance"
+  },
+  {
+    "id": 28,
+    "name": "Erosion",
+    "rarity": 0,
+    "apiName": "Erosion"
+  },
+  {
+    "id": 226,
+    "name": "Stats!",
+    "rarity": 0,
+    "apiName": "Stats"
+  },
+  {
+    "id": 54,
+    "name": "Master of Duality",
+    "rarity": 2,
+    "apiName": "MasterofDuality"
+  },
+  {
+    "id": 51,
+    "name": "Light 'em Up!",
+    "rarity": 0,
+    "apiName": "LightemUp"
+  },
+  {
+    "id": 72,
+    "name": "Searing Dawn",
+    "rarity": 1,
+    "apiName": "SearingDawn"
+  },
+  {
+    "id": 136,
+    "name": "Slap Around",
+    "rarity": 0,
+    "apiName": "SlapAround"
+  },
+  {
+    "id": 133,
+    "name": "Magic Missile",
+    "rarity": 1,
+    "apiName": "MagicMissile"
+  },
+  {
+    "id": 135,
+    "name": "Spellwake",
+    "rarity": 2,
+    "apiName": "Spellwake"
+  },
+  {
+    "id": 193,
+    "name": "Center of the Universe",
+    "rarity": 2,
+    "apiName": "CenterOfTheUniverse"
+  },
+  {
+    "id": 65,
+    "name": "Phenomenal Evil",
+    "rarity": 1,
+    "apiName": "PhenomenalEvil"
+  },
+  {
+    "id": 180,
+    "name": "Big Brain",
+    "rarity": 1,
+    "apiName": "BigBrain"
+  },
+  {
+    "id": 92,
+    "name": "Vulnerability",
+    "rarity": 1,
+    "apiName": "Vulnerability"
+  },
+  {
+    "id": 10,
+    "name": "Cannon Fodder",
+    "rarity": 0,
+    "apiName": "CannonFodder"
+  },
+  {
+    "id": 233,
+    "name": "Ultimate Roulette",
+    "rarity": 2,
+    "apiName": "UltimateRoulette"
+  },
+  {
+    "id": 310,
+    "name": "Clown College",
+    "rarity": 2,
+    "apiName": "ClownCollege"
+  },
+  {
+    "id": 251,
+    "name": "Numb to Pain",
+    "rarity": 0,
+    "apiName": "NumbToPain"
+  },
+  {
+    "id": 322,
+    "name": "Augmented Power",
+    "rarity": 0,
+    "apiName": "AugmentedPower"
+  },
+  {
+    "id": 53,
+    "name": "Mad Scientist",
+    "rarity": 2,
+    "apiName": "MadScientist"
+  },
+  {
+    "id": 57,
+    "name": "Mountain Soul",
+    "rarity": 0,
+    "apiName": "MountainSoul"
+  },
+  {
+    "id": 88,
+    "name": "Ultimate Revolution",
+    "rarity": 2,
+    "apiName": "UltimateRevolution"
+  },
+  {
+    "id": 236,
+    "name": "Trickster Demon",
+    "rarity": 1,
+    "apiName": "TricksterDemon"
+  },
+  {
+    "id": 171,
+    "name": "Dematerialize",
+    "rarity": 0,
+    "apiName": "Dematerialize"
+  },
+  {
+    "id": 250,
+    "name": "Slow and Steady",
+    "rarity": 1,
+    "apiName": "SlowAndSteady"
+  },
+  {
+    "id": 39,
+    "name": "Frost Wraith",
+    "rarity": 0,
+    "apiName": "FrostWraith"
+  },
+  {
+    "id": 79,
+    "name": "Symphony of War",
+    "rarity": 2,
+    "apiName": "SymphonyofWar"
+  },
+  {
+    "id": 86,
+    "name": "Trueshot Prodigy",
+    "rarity": 2,
+    "apiName": "TrueshotProdigy"
+  },
+  {
+    "id": 30,
+    "name": "Eureka",
+    "rarity": 2,
+    "apiName": "Eureka"
+  },
+  {
+    "id": 60,
+    "name": "Ocean Soul",
+    "rarity": 0,
+    "apiName": "OceanSoul"
+  },
+  {
+    "id": 321,
+    "name": "Bodyguard",
+    "rarity": 1,
+    "apiName": "Bodyguard"
+  },
+  {
+    "id": 15,
+    "name": "Circle of Death",
+    "rarity": 2,
+    "apiName": "CircleofDeath"
+  },
+  {
+    "id": 156,
+    "name": "Quest: Wooglet's Witchcap",
+    "rarity": 2,
+    "apiName": "Quest_WoogletsWitchcap"
+  },
+  {
+    "id": 27,
+    "name": "Earthwake",
+    "rarity": 2,
+    "apiName": "Earthwake"
+  },
+  {
+    "id": 103,
+    "name": "Bread And Butter",
+    "rarity": 1,
+    "apiName": "BreadAndButter"
+  },
+  {
+    "id": 82,
+    "name": "The Brutalizer",
+    "rarity": 0,
+    "apiName": "TheBrutalizer"
+  },
+  {
+    "id": 76,
+    "name": "Sonic Boom",
+    "rarity": 0,
+    "apiName": "SonicBoom"
+  },
+  {
+    "id": 107,
+    "name": "Twice Thrice",
+    "rarity": 1,
+    "apiName": "TwiceThrice"
+  },
+  {
+    "id": 239,
+    "name": "Symbiotic Mutation",
+    "rarity": 1,
+    "apiName": "SymbioticMutation"
+  },
+  {
+    "id": 13,
+    "name": "Celestial Body",
+    "rarity": 1,
+    "apiName": "CelestialBody"
+  },
+  {
+    "id": 324,
+    "name": "Bravest of the Brave",
+    "rarity": 0,
+    "apiName": "BravestoftheBrave"
+  },
+  {
+    "id": 150,
+    "name": "Bread And Jam",
+    "rarity": 1,
+    "apiName": "BreadAndJam"
+  },
+  {
+    "id": 98,
+    "name": "With Haste",
+    "rarity": 1,
+    "apiName": "WithHaste"
+  },
+  {
+    "id": 34,
+    "name": "Fallen Aegis",
+    "rarity": 0,
+    "apiName": "FallenAegis"
+  },
+  {
+    "id": 198,
+    "name": "Holy Fire",
+    "rarity": 1,
+    "apiName": "HolyFire"
+  },
+  {
+    "id": 311,
+    "name": "Overflow",
+    "rarity": 1,
+    "apiName": "Overflow"
+  },
+  {
+    "id": 35,
+    "name": "Feel the Burn",
+    "rarity": 2,
+    "apiName": "FeeltheBurn"
+  },
+  {
+    "id": 42,
+    "name": "Guilty Pleasure",
+    "rarity": 0,
+    "apiName": "GuiltyPleasure"
+  },
+  {
+    "id": 9,
+    "name": "Buff Buddies",
+    "rarity": 0,
+    "apiName": "BuffBuddies"
+  },
+  {
+    "id": 125,
+    "name": "Raid Boss",
+    "rarity": 2,
+    "apiName": "RaidBoss"
+  },
+  {
+    "id": 63,
+    "name": "Outlaw's Grit",
+    "rarity": 1,
+    "apiName": "OutlawsGrit"
+  },
+  {
+    "id": 26,
+    "name": "Don't Blink",
+    "rarity": 0,
+    "apiName": "DontBlink"
+  },
+  {
+    "id": 372,
+    "name": "Compulsion For Power",
+    "rarity": 4,
+    "apiName": "GoHCompulsionForPower"
+  },
+  {
+    "id": 73,
+    "name": "Shadow Runner",
+    "rarity": 0,
+    "apiName": "ShadowRunner"
+  },
+  {
+    "id": 316,
+    "name": "Grevious Venom",
+    "rarity": 0,
+    "apiName": "GrievousVenom"
+  },
+  {
+    "id": 45,
+    "name": "Infernal Conduit",
+    "rarity": 2,
+    "apiName": "InfernalConduit"
+  },
+  {
+    "id": 205,
+    "name": "ADAPt",
+    "rarity": 0,
+    "apiName": "ADAPt"
+  },
+  {
+    "id": 4,
+    "name": "Back To Basics",
+    "rarity": 2,
+    "apiName": "BacktoBasics"
+  },
+  {
+    "id": 224,
+    "name": "Prismatic Egg",
+    "rarity": 2,
+    "apiName": "PrismaticEgg"
+  },
+  {
+    "id": 110,
+    "name": "Clothesline",
+    "rarity": 0,
+    "apiName": "Clothesline"
+  },
+  {
+    "id": 102,
+    "name": "Don't Chase",
+    "rarity": 0,
+    "apiName": "DontChase"
+  },
+  {
+    "id": 368,
+    "name": "Craving For Wealth",
+    "rarity": 4,
+    "apiName": "GoHCravingForWealth"
+  },
+  {
+    "id": 77,
+    "name": "Soul Siphon",
+    "rarity": 1,
+    "apiName": "SoulSiphon"
+  },
+  {
+    "id": 234,
+    "name": "Gamba Anvil",
+    "rarity": 2,
+    "apiName": "GambaAnvil"
+  },
+  {
+    "id": 301,
+    "name": "Divine Intervention",
+    "rarity": 1,
+    "apiName": "DivineIntervention"
+  },
+  {
+    "id": 84,
+    "name": "Thread the Needle",
+    "rarity": 1,
+    "apiName": "ThreadtheNeedle"
+  },
+  {
+    "id": 151,
+    "name": "Bread And Cheese",
+    "rarity": 1,
+    "apiName": "BreadAndCheese"
+  },
+  {
+    "id": 149,
+    "name": "Impassable",
+    "rarity": 1,
+    "apiName": "Impassable"
+  },
+  {
+    "id": 317,
+    "name": "Pandora's Box",
+    "rarity": 2,
+    "apiName": "PandorasBox"
+  },
+  {
+    "id": 33,
+    "name": "Extendo-Arm",
+    "rarity": 1,
+    "apiName": "ExtendoArm"
+  },
+  {
+    "id": 75,
+    "name": "Slow Cooker",
+    "rarity": 2,
+    "apiName": "SlowCooker"
+  },
+  {
+    "id": 24,
+    "name": "Die Another Day",
+    "rarity": 1,
+    "apiName": "DieAnotherDay"
+  },
+  {
+    "id": 404,
+    "name": "404 Augment Not Found",
+    "rarity": 0,
+    "apiName": "Augment404"
+  },
+  {
+    "id": 373,
+    "name": "Compulsion For Risk",
+    "rarity": 4,
+    "apiName": "GoHCompulsionForRisk"
+  },
+  {
+    "id": 225,
+    "name": "Dual Wield",
+    "rarity": 2,
+    "apiName": "DualWield"
+  },
+  {
+    "id": 405,
+    "name": "Augment 405",
+    "rarity": 2,
+    "apiName": "Augment405"
+  },
+  {
+    "id": 78,
+    "name": "Spirit Link",
+    "rarity": 2,
+    "apiName": "SpiritLink"
+  },
+  {
+    "id": 217,
+    "name": "Deathtouch",
+    "rarity": 1,
+    "apiName": "Deathtouch"
+  },
+  {
+    "id": 192,
+    "name": "Quest: Angel of Retribution",
+    "rarity": 1,
+    "apiName": "Quest_AngelofRetribution"
+  },
+  {
+    "id": 17,
+    "name": "Contract Killer",
+    "rarity": 0,
+    "apiName": "ContractKiller"
+  },
+  {
+    "id": 138,
+    "name": "Goredrink",
+    "rarity": 0,
+    "apiName": "Goredrink"
+  },
+  {
+    "id": 330,
+    "name": "Despoil",
+    "rarity": 0,
+    "apiName": "Despoil"
+  },
+  {
+    "id": 312,
+    "name": "We'll Be Right Back",
+    "rarity": 1,
+    "apiName": "WellBeRightBack"
+  },
+  {
+    "id": 333,
+    "name": "Quest: Rite Of The Forge God",
+    "rarity": 2,
+    "apiName": "Quest_RiteOfTheForgeGod"
+  },
+  {
+    "id": 37,
+    "name": "First-Aid Kit",
+    "rarity": 0,
+    "apiName": "FirstAidKit"
+  },
+  {
+    "id": 61,
+    "name": "OK Boomerang",
+    "rarity": 1,
+    "apiName": "OkBoomerang"
+  },
+  {
+    "id": 357,
+    "name": "Hybrid",
+    "rarity": 1,
+    "apiName": "Hybrid"
+  },
+  {
+    "id": 338,
+    "name": "Hive Mind",
+    "rarity": 2,
+    "apiName": "HiveMind"
+  },
+  {
+    "id": 319,
+    "name": "Quest: Three Sacred Treasures",
+    "rarity": 1,
+    "apiName": "Quest_ThreeSacredTreasures"
+  },
+  {
+    "id": 49,
+    "name": "Juice Box",
+    "rarity": 0,
+    "apiName": "JuiceBox"
+  },
+  {
+    "id": 115,
+    "name": "Scopiest Weapons",
+    "rarity": 2,
+    "apiName": "ScopiestWeapons"
+  },
+  {
+    "id": 232,
+    "name": "Slime Time",
+    "rarity": 0,
+    "apiName": "SlimeTime"
+  },
+  {
+    "id": 216,
+    "name": "Dreadbringer",
+    "rarity": 2,
+    "apiName": "Dreadbringer"
+  },
+  {
+    "id": 320,
+    "name": "Calculated Risk",
+    "rarity": 0,
+    "apiName": "CalculatedRisk"
+  },
+  {
+    "id": 204,
+    "name": "Stackosaurus Rex",
+    "rarity": 0,
+    "apiName": "StackosaurusRex"
+  },
+  {
+    "id": 206,
+    "name": "escAPADe",
+    "rarity": 0,
+    "apiName": "escAPADe"
+  },
+  {
+    "id": 194,
+    "name": "Fey Magic",
+    "rarity": 2,
+    "apiName": "FeyMagic"
+  },
+  {
+    "id": 36,
+    "name": "Firebrand",
+    "rarity": 1,
+    "apiName": "Firebrand"
+  },
+  {
+    "id": 219,
+    "name": "Doomsayer",
+    "rarity": 2,
+    "apiName": "Doomsayer"
+  },
+  {
+    "id": 116,
+    "name": "Flashy",
+    "rarity": 1,
+    "apiName": "Flashy"
+  },
+  {
+    "id": 177,
+    "name": "Nesting Doll",
+    "rarity": 1,
+    "apiName": "NestingDoll"
+  },
+  {
+    "id": 81,
+    "name": "Tap Dancer",
+    "rarity": 2,
+    "apiName": "TapDancer"
+  },
+  {
+    "id": 220,
+    "name": "Fan the Hammer",
+    "rarity": 2,
+    "apiName": "FanTheHammer"
+  },
+  {
+    "id": 364,
+    "name": "Replace Augment",
+    "rarity": 4,
+    "apiName": "ReplaceAugment"
+  },
+  {
+    "id": 85,
+    "name": "Tormentor",
+    "rarity": 0,
+    "apiName": "Tormentor"
+  },
+  {
+    "id": 104,
+    "name": "Minionmancer",
+    "rarity": 1,
+    "apiName": "Minionmancer"
+  },
+  {
+    "id": 313,
+    "name": "Tank Engine",
+    "rarity": 1,
+    "apiName": "TankEngine"
+  },
+  {
+    "id": 341,
+    "name": "Gain an Augment slot",
+    "rarity": 4,
+    "apiName": "CraftingAugmentSlot"
+  },
+  {
+    "id": 29,
+    "name": "Ethereal Weapon",
+    "rarity": 1,
+    "apiName": "EtherealWeapon"
+  },
+  {
+    "id": 62,
+    "name": "Omni Soul",
+    "rarity": 2,
+    "apiName": "OmniSoul"
+  },
+  {
+    "id": 20,
+    "name": "Dawnbringer's Resolve",
+    "rarity": 1,
+    "apiName": "DawnbringersResolve"
+  },
+  {
+    "id": 356,
+    "name": "Silver Spoon",
+    "rarity": 0,
+    "apiName": "SilverSpoon"
+  },
+  {
+    "id": 207,
+    "name": "Hold Very Still",
+    "rarity": 0,
+    "apiName": "HoldVeryStill"
+  },
+  {
+    "id": 38,
+    "name": "From Beginning to End",
+    "rarity": 1,
+    "apiName": "FromBeginningToEnd"
+  },
+  {
+    "id": 335,
+    "name": "Panic Room",
+    "rarity": 0,
+    "apiName": "PanicRoom"
+  },
+  {
+    "id": 240,
+    "name": "Parasitic Mutation",
+    "rarity": 0,
+    "apiName": "ParasiticMutation"
+  },
+  {
+    "id": 11,
+    "name": "Can't Touch This",
+    "rarity": 2,
+    "apiName": "CantTouchThis"
+  },
+  {
+    "id": 47,
+    "name": "It's Critical",
+    "rarity": 1,
+    "apiName": "ItsCritical"
+  },
+  {
+    "id": 200,
+    "name": "Blood Brother",
+    "rarity": 1,
+    "apiName": "BloodBrother"
+  },
+  {
+    "id": 112,
+    "name": "Ultimate Unstoppable",
+    "rarity": 0,
+    "apiName": "UltimateUnstoppable"
+  },
+  {
+    "id": 68,
+    "name": "Recursion",
+    "rarity": 1,
+    "apiName": "Recursion"
+  },
+  {
+    "id": 228,
+    "name": "Stats on Stats on Stats!",
+    "rarity": 2,
+    "apiName": "StatsOnStatsOnStats"
+  },
+  {
+    "id": 22,
+    "name": "Deft",
+    "rarity": 0,
+    "apiName": "Deft"
+  },
+  {
+    "id": 41,
+    "name": "Goliath",
+    "rarity": 2,
+    "apiName": "Goliath"
+  },
+  {
+    "id": 367,
+    "name": "Abstain From Risk",
+    "rarity": 4,
+    "apiName": "GoHAbstainFromRisk"
+  },
+  {
+    "id": 305,
+    "name": "Leg Day",
+    "rarity": 0,
+    "apiName": "LegDay"
+  },
+  {
+    "id": 221,
+    "name": "Trailblazer",
+    "rarity": 0,
+    "apiName": "Trailblazer"
+  },
+  {
+    "id": 1,
+    "name": "Accelerating Sorcery",
+    "rarity": 2,
+    "apiName": "AcceleratingSorcery"
+  },
+  {
+    "id": 343,
+    "name": "Righteous Fury",
+    "rarity": 2,
+    "apiName": "RighteousFury"
+  },
+  {
+    "id": 208,
+    "name": "Orbital Laser",
+    "rarity": 2,
+    "apiName": "OrbitalLaser"
+  },
+  {
+    "id": 344,
+    "name": "Energetic",
+    "rarity": 0,
+    "apiName": "Energetic"
+  },
+  {
+    "id": 365,
+    "name": "Abstain From Wealth",
+    "rarity": 4,
+    "apiName": "GoHAbstainFromWealth"
+  },
+  {
+    "id": 58,
+    "name": "Mystic Punch",
+    "rarity": 2,
+    "apiName": "MysticPunch"
+  },
+  {
+    "id": 105,
+    "name": "Homeguard",
+    "rarity": 0,
+    "apiName": "Homeguard"
+  },
+  {
+    "id": 3,
+    "name": "Null Augment",
+    "rarity": 0,
+    "apiName": "NullAugment"
+  },
+  {
+    "id": 241,
+    "name": "Hat Trick",
+    "rarity": 1,
+    "apiName": "HatTrick"
+  },
+  {
+    "id": 181,
+    "name": "Heavy Hitter",
+    "rarity": 0,
+    "apiName": "HeavyHitter"
+  },
+  {
+    "id": 67,
+    "name": "Rabble Rousing",
+    "rarity": 1,
+    "apiName": "RabbleRousing"
+  },
+  {
+    "id": 195,
+    "name": "Giant Slayer",
+    "rarity": 2,
+    "apiName": "GiantSlayer"
+  },
+  {
+    "id": 238,
+    "name": "Transmute: Prismatic",
+    "rarity": 1,
+    "apiName": "TransmutePrismatic"
+  },
+  {
+    "id": 370,
+    "name": "Craving For Risk",
+    "rarity": 4,
+    "apiName": "GoHCravingForRisk"
+  },
+  {
+    "id": 371,
+    "name": "Compulsion For Wealth",
+    "rarity": 4,
+    "apiName": "GoHCompulsionForWealth"
+  },
+  {
+    "id": 40,
+    "name": "Frozen Foundations",
+    "rarity": 0,
+    "apiName": "FrozenFoundations"
+  },
+  {
+    "id": 118,
+    "name": "Critical Healing",
+    "rarity": 1,
+    "apiName": "CriticalHealing"
+  },
+  {
+    "id": 237,
+    "name": "Transmute: Gold",
+    "rarity": 0,
+    "apiName": "TransmuteGold"
+  },
+  {
+    "id": 2,
+    "name": "Apex Inventor",
+    "rarity": 1,
+    "apiName": "ApexInventor"
+  },
+  {
+    "id": 172,
+    "name": "Mirror Image",
+    "rarity": 0,
+    "apiName": "MirrorImage"
+  },
+  {
+    "id": 345,
+    "name": "Magical Girl",
+    "rarity": 2,
+    "apiName": "MagicalGirl"
+  },
+  {
+    "id": 218,
+    "name": "Desecrator",
+    "rarity": 0,
+    "apiName": "Desecrator"
+  },
+  {
+    "id": 141,
+    "name": "All For You",
+    "rarity": 1,
+    "apiName": "AllForYou"
+  },
+  {
+    "id": 50,
+    "name": "Keystone Conjurer",
+    "rarity": 1,
+    "apiName": "KeystoneConjurer"
+  },
+  {
+    "id": 174,
+    "name": "Laser Eyes",
+    "rarity": 2,
+    "apiName": "LaserEyes"
+  },
+  {
+    "id": 227,
+    "name": "Stats on Stats!",
+    "rarity": 1,
+    "apiName": "StatsOnStats"
+  },
+  {
+    "id": 19,
+    "name": "Dashing",
+    "rarity": 2,
+    "apiName": "Dashing"
+  },
+  {
+    "id": 229,
+    "name": "Fire Sale",
+    "rarity": 0,
+    "apiName": "FireSale"
+  },
+  {
+    "id": 52,
+    "name": "Lightning Strikes",
+    "rarity": 1,
+    "apiName": "LightningStrikes"
+  },
+  {
+    "id": 314,
+    "name": "Unshackled",
+    "rarity": 1,
+    "apiName": "Unshackled"
+  },
+  {
+    "id": 69,
+    "name": "Repulsor",
+    "rarity": 0,
+    "apiName": "Repulsor"
+  },
+  {
+    "id": 113,
+    "name": "Skilled Sniper",
+    "rarity": 1,
+    "apiName": "SkilledSniper"
+  },
+  {
+    "id": 175,
+    "name": "Parasitic Relationship",
+    "rarity": 1,
+    "apiName": "ParasiticRelationship"
+  },
+  {
+    "id": 165,
+    "name": "Restart",
+    "rarity": 1,
+    "apiName": "Restart"
+  },
+  {
+    "id": 134,
+    "name": "Draw Your Sword",
+    "rarity": 2,
+    "apiName": "DrawYourSword"
+  },
+  {
+    "id": 70,
+    "name": "Restless Restoration",
+    "rarity": 1,
+    "apiName": "RestlessRestoration"
+  },
+  {
+    "id": 25,
+    "name": "Dive Bomber",
+    "rarity": 0,
+    "apiName": "DiveBomber"
+  },
+  {
+    "id": 303,
+    "name": "Sacrifice: For Gold",
+    "rarity": 1,
+    "apiName": "GoHSacrificeForGold"
+  },
+  {
+    "id": 7,
+    "name": "Blunt Force",
+    "rarity": 0,
+    "apiName": "BluntForce"
+  },
+  {
+    "id": 346,
+    "name": "Bread Sandwich",
+    "rarity": 2,
+    "apiName": "BreadSandwich"
+  },
+  {
+    "id": 109,
+    "name": "Oathsworn",
+    "rarity": 1,
+    "apiName": "Oathsworn"
+  },
+  {
+    "id": 336,
+    "name": "Aim for the Head",
+    "rarity": 1,
+    "apiName": "AimForTheHead"
+  },
+  {
+    "id": 355,
+    "name": "Gain Stat Anvil",
+    "rarity": 4,
+    "apiName": "GainStatAnvil"
+  },
+  {
+    "id": 358,
+    "name": "Wolf's Frenzy",
+    "rarity": 4,
+    "apiName": "GoHWolf"
+  },
+  {
+    "id": 366,
+    "name": "Abstain From Power",
+    "rarity": 4,
+    "apiName": "GoHAbstainFromPower"
+  },
+  {
+    "id": 123,
+    "name": "Summoner's Roulette",
+    "rarity": 2,
+    "apiName": "SummonersRoulette"
+  },
+  {
+    "id": 302,
+    "name": "Sacrifice: For Silver",
+    "rarity": 0,
+    "apiName": "GoHSacrificeForSilver"
+  },
+  {
+    "id": 74,
+    "name": "Shrink Ray",
+    "rarity": 1,
+    "apiName": "ShrinkRay"
+  },
+  {
+    "id": 12,
+    "name": "Castle",
+    "rarity": 0,
+    "apiName": "Castle"
+  },
+  {
+    "id": 152,
+    "name": "Quest: Steel Your Heart",
+    "rarity": 1,
+    "apiName": "Quest_SteelYourHeart"
+  },
+  {
+    "id": 32,
+    "name": "Executioner",
+    "rarity": 0,
+    "apiName": "Executioner"
+  },
+  {
+    "id": 18,
+    "name": "Courage of the Colossus",
+    "rarity": 2,
+    "apiName": "CourageoftheColossus"
+  },
+  {
+    "id": 222,
+    "name": "Fruits of Your Labor",
+    "rarity": 0,
+    "apiName": "FruitsOfYourLabor"
+  },
+  {
+    "id": 46,
+    "name": "Infernal Soul",
+    "rarity": 0,
+    "apiName": "InfernalSoul"
+  },
+  {
+    "id": 16,
+    "name": "Combo Master",
+    "rarity": 1,
+    "apiName": "ComboMaster"
+  },
+  {
+    "id": 215,
+    "name": "Dark Blessing",
+    "rarity": 1,
+    "apiName": "DarkBlessing"
+  },
+  {
+    "id": 56,
+    "name": "Mind to Matter",
+    "rarity": 0,
+    "apiName": "MindtoMatter"
+  },
+  {
+    "id": 211,
+    "name": "It's Killing Time",
+    "rarity": 1,
+    "apiName": "ItsKillingTime"
+  },
+  {
+    "id": 96,
+    "name": "Wisdom of Ages",
+    "rarity": 2,
+    "apiName": "WisdomofAges"
+  },
+  {
+    "id": 304,
+    "name": "Sacrifice: For Prismatic",
+    "rarity": 2,
+    "apiName": "GoHSacrificeForPrismatic"
+  },
+  {
+    "id": 43,
+    "name": "Now You See Me",
+    "rarity": 0,
+    "apiName": "NowYouSeeMe"
+  },
+  {
+    "id": 64,
+    "name": "Perseverance",
+    "rarity": 1,
+    "apiName": "Perseverance"
+  },
+  {
+    "id": 48,
+    "name": "Jeweled Gauntlet",
+    "rarity": 2,
+    "apiName": "JeweledGauntlet"
+  },
+  {
+    "id": 309,
+    "name": "And My Axe!",
+    "rarity": 1,
+    "apiName": "AndMyAxe"
+  }
 ]
